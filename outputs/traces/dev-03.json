@@ -1,0 +1,74 @@
+{
+  "case_id": "dev-03",
+  "seed_version": "1.0.0",
+  "seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
+  "ambiguity": "Does the 15-minute gap apply per room, or across the studio (one shared crew)?",
+  "schema_errors": [],
+  "alternatives": [
+    {
+      "id": "dev-03-A",
+      "label": "Gap per room",
+      "source_excerpt": "needs 15 minutes between bookings",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 15,
+          "scope": "per_resource"
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    },
+    {
+      "id": "dev-03-B",
+      "label": "Gap across both rooms (shared crew)",
+      "source_excerpt": "The cleaning crew needs 15 minutes between bookings",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 15,
+          "scope": "global"
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    }
+  ],
+  "counterexamples": [
+    {
+      "pair": [
+        "dev-03-A",
+        "dev-03-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "A",
+              "day": 0,
+              "start": 600,
+              "end": 660,
+              "party": 1
+            }
+          ]
+        },
+        "request": {
+          "resource": "B",
+          "day": 0,
+          "start": 540,
+          "end": 600,
+          "party": 1
+        }
+      },
+      "outputs": {
+        "dev-03-A": "accept",
+        "dev-03-B": "reject"
+      },
+      "tried": 28,
+      "rejected": 27
+    }
+  ]
+}

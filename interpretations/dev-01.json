@@ -1,0 +1,47 @@
+{
+  "case_id": "dev-01",
+  "seed_version": "1.0.0",
+  "ambiguity": "Does a booking that starts exactly when another ends 'overlap' it?",
+  "proposed_by": "AI-assisted draft (P1-04A), reviewed by student",
+  "alternatives": [
+    {
+      "id": "dev-01-A",
+      "label": "Half-open slots: touching bookings do not overlap",
+      "source_excerpt": "overlaps an existing booking for the same room",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 0,
+          "scope": "per_resource"
+        }
+      }
+    },
+    {
+      "id": "dev-01-B",
+      "label": "Closed slots: touching bookings overlap",
+      "source_excerpt": "overlaps an existing booking for the same room",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "closed",
+          "buffer_min": 0,
+          "scope": "per_resource"
+        }
+      }
+    },
+    {
+      "id": "dev-01-C",
+      "label": "Overlap checked across all rooms",
+      "source_excerpt": "rejected if it overlaps any booking in the building",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 0,
+          "scope": "global"
+        }
+      }
+    }
+  ]
+}

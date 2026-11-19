@@ -1,0 +1,47 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "ambiguity": "Is the 30-day window measured to the start or the end of a multi-day reservation, and is day 30 included?",
+  "proposed_by": "AI-assisted draft (P1-04A), reviewed by student",
+  "alternatives": [
+    {
+      "id": "dev-04-A",
+      "label": "Start day within 30 days (inclusive)",
+      "source_excerpt": "up to 30 days in advance",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "start",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "dev-04-B",
+      "label": "Whole reservation within 30 days (inclusive)",
+      "source_excerpt": "Reservations may span multiple days",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "end",
+          "inclusive": true
+        }
+      }
+    },
+    {
+      "id": "dev-04-C",
+      "label": "Start day strictly before day 30",
+      "source_excerpt": "up to 30 days in advance",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "start",
+          "inclusive": false
+        }
+      }
+    }
+  ]
+}

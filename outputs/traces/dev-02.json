@@ -1,0 +1,98 @@
+{
+  "case_id": "dev-02",
+  "seed_version": "1.0.0",
+  "seed_text": "The Lakeside Hall holds at most 50 guests. Groups may book any time slot between 08:00 and 22:00.",
+  "ambiguity": "Is the 50-guest limit on guests present at the same time, or on all guests across the day?",
+  "schema_errors": [],
+  "alternatives": [
+    {
+      "id": "dev-02-A",
+      "label": "Limit on concurrent guests",
+      "source_excerpt": "holds at most 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "peak_concurrent",
+          "comparison": "le"
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    },
+    {
+      "id": "dev-02-B",
+      "label": "Limit on total guests per day",
+      "source_excerpt": "holds at most 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "daily_total",
+          "comparison": "le"
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    },
+    {
+      "id": "dev-02-C",
+      "label": "Strictly fewer than 50 guests",
+      "source_excerpt": "fewer than 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "peak_concurrent",
+          "comparison": "lt"
+        }
+      },
+      "support": "unsupported",
+      "support_reasons": [
+        "source excerpt not found in seed text"
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "pair": [
+        "dev-02-A",
+        "dev-02-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 540,
+              "end": 600,
+              "party": 10
+            },
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 840,
+              "end": 900,
+              "party": 20
+            }
+          ]
+        },
+        "request": {
+          "resource": "HALL",
+          "day": 0,
+          "start": 570,
+          "end": 630,
+          "party": 30
+        }
+      },
+      "outputs": {
+        "dev-02-A": "accept",
+        "dev-02-B": "reject"
+      },
+      "tried": 12,
+      "rejected": 11
+    }
+  ]
+}

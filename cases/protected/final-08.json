@@ -1,0 +1,13 @@
+{
+  "case_id": "final-08",
+  "version": "1.0.0",
+  "split": "final_evaluation",
+  "title": "Clinic",
+  "seed_text": "Appointments last 20 minutes. A doctor sees no more than 3 patients per hour.",
+  "intended_behavior": {
+    "status": "unconfirmed",
+    "confirmed_by": null,
+    "note": "Intent owner (instructor) has not yet labeled this case; contact skipped per student instruction."
+  },
+  "protected_tests": "to be written from owner-confirmed intent; never shown to tools or agents"
+}

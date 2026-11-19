@@ -1,0 +1,18 @@
+test_generator_finds_distinguishing_input_for_every_supported_pair (tests.test_week4.CounterexampleValidation.test_generator_finds_distinguishing_input_for_every_supported_pair) ... ok
+test_invalid_examples_rejected (tests.test_week4.CounterexampleValidation.test_invalid_examples_rejected) ... ok
+test_mutating_valid_counterexample_to_agreement_is_caught (tests.test_week4.CounterexampleValidation.test_mutating_valid_counterexample_to_agreement_is_caught) ... ok
+test_nondistinguishing_example_rejected (tests.test_week4.CounterexampleValidation.test_nondistinguishing_example_rejected) ... ok
+test_public_examples_are_nondistinguishing (tests.test_week4.CounterexampleValidation.test_public_examples_are_nondistinguishing) ... ok
+test_unsupported_alternatives_never_get_counterexamples (tests.test_week4.CounterexampleValidation.test_unsupported_alternatives_never_get_counterexamples) ... ok
+test_bad_rule_marks_unsupported (tests.test_week4.InterpretationSchema.test_bad_rule_marks_unsupported) ... ok
+test_every_supported_excerpt_is_in_seed (tests.test_week4.InterpretationSchema.test_every_supported_excerpt_is_in_seed) ... ok
+test_unsupported_alternatives_labeled (tests.test_week4.InterpretationSchema.test_unsupported_alternatives_labeled) ... ok
+test_version_mismatch_and_single_alternative_are_errors (tests.test_week4.InterpretationSchema.test_version_mismatch_and_single_alternative_are_errors) ... ok
+test_bad_params_raise (tests.test_week4.RuleInterpreter.test_bad_params_raise) ... ok
+test_capacity_concurrent_vs_daily (tests.test_week4.RuleInterpreter.test_capacity_concurrent_vs_daily) ... ok
+test_half_open_vs_closed_adjacency (tests.test_week4.RuleInterpreter.test_half_open_vs_closed_adjacency) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.012s
+
+OK

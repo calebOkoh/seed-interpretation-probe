@@ -1,0 +1,28 @@
+{
+  "case_id": "dev-01",
+  "examples": [
+    {
+      "state": {
+        "today": 0,
+        "bookings": [
+          {
+            "resource": "R1",
+            "day": 0,
+            "start": 600,
+            "end": 660,
+            "party": 1
+          }
+        ]
+      },
+      "request": {
+        "resource": "R1",
+        "day": 0,
+        "start": 630,
+        "end": 690,
+        "party": 1
+      },
+      "expected": "reject",
+      "why": "clear overlap"
+    }
+  ]
+}

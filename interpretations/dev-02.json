@@ -1,0 +1,47 @@
+{
+  "case_id": "dev-02",
+  "seed_version": "1.0.0",
+  "ambiguity": "Is the 50-guest limit on guests present at the same time, or on all guests across the day?",
+  "proposed_by": "AI-assisted draft (P1-04A), reviewed by student",
+  "alternatives": [
+    {
+      "id": "dev-02-A",
+      "label": "Limit on concurrent guests",
+      "source_excerpt": "holds at most 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "peak_concurrent",
+          "comparison": "le"
+        }
+      }
+    },
+    {
+      "id": "dev-02-B",
+      "label": "Limit on total guests per day",
+      "source_excerpt": "holds at most 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "daily_total",
+          "comparison": "le"
+        }
+      }
+    },
+    {
+      "id": "dev-02-C",
+      "label": "Strictly fewer than 50 guests",
+      "source_excerpt": "fewer than 50 guests",
+      "rule": {
+        "template": "capacity",
+        "params": {
+          "limit": 50,
+          "aggregation": "peak_concurrent",
+          "comparison": "lt"
+        }
+      }
+    }
+  ]
+}

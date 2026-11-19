@@ -1,0 +1,133 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
+  "ambiguity": "Is the 30-day window measured to the start or the end of a multi-day reservation, and is day 30 included?",
+  "schema_errors": [],
+  "alternatives": [
+    {
+      "id": "dev-04-A",
+      "label": "Start day within 30 days (inclusive)",
+      "source_excerpt": "up to 30 days in advance",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "start",
+          "inclusive": true
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    },
+    {
+      "id": "dev-04-B",
+      "label": "Whole reservation within 30 days (inclusive)",
+      "source_excerpt": "Reservations may span multiple days",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "end",
+          "inclusive": true
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    },
+    {
+      "id": "dev-04-C",
+      "label": "Start day strictly before day 30",
+      "source_excerpt": "up to 30 days in advance",
+      "rule": {
+        "template": "advance_window",
+        "params": {
+          "max_days": 30,
+          "anchor": "start",
+          "inclusive": false
+        }
+      },
+      "support": "supported",
+      "support_reasons": []
+    }
+  ],
+  "counterexamples": [
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 29,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 31
+        }
+      },
+      "outputs": {
+        "dev-04-A": "accept",
+        "dev-04-B": "reject"
+      },
+      "tried": 9,
+      "rejected": 8
+    },
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-C"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 30,
+          "start": 540,
+          "end": 1020,
+          "party": 1
+        }
+      },
+      "outputs": {
+        "dev-04-A": "accept",
+        "dev-04-C": "reject"
+      },
+      "tried": 10,
+      "rejected": 9
+    },
+    {
+      "pair": [
+        "dev-04-B",
+        "dev-04-C"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 29,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 31
+        }
+      },
+      "outputs": {
+        "dev-04-B": "reject",
+        "dev-04-C": "accept"
+      },
+      "tried": 9,
+      "rejected": 8
+    }
+  ]
+}

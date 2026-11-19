@@ -1,0 +1,21 @@
+{
+  "case_id": "dev-03",
+  "version": "1.0.0",
+  "split": "development",
+  "title": "Cleaning gap between studio bookings",
+  "seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
+  "domain": {
+    "resources": [
+      "A",
+      "B"
+    ],
+    "today": 0,
+    "time_unit": "minutes after midnight; days offset from today"
+  },
+  "intended_behavior": {
+    "status": "unconfirmed",
+    "confirmed_by": null,
+    "note": "Intent owner (instructor) has not yet labeled this case; contact skipped per student instruction."
+  },
+  "public_examples": "cases/public_examples/dev-03.json"
+}

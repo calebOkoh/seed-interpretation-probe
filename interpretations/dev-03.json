@@ -1,0 +1,34 @@
+{
+  "case_id": "dev-03",
+  "seed_version": "1.0.0",
+  "ambiguity": "Does the 15-minute gap apply per room, or across the studio (one shared crew)?",
+  "proposed_by": "AI-assisted draft (P1-04A), reviewed by student",
+  "alternatives": [
+    {
+      "id": "dev-03-A",
+      "label": "Gap per room",
+      "source_excerpt": "needs 15 minutes between bookings",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 15,
+          "scope": "per_resource"
+        }
+      }
+    },
+    {
+      "id": "dev-03-B",
+      "label": "Gap across both rooms (shared crew)",
+      "source_excerpt": "The cleaning crew needs 15 minutes between bookings",
+      "rule": {
+        "template": "interval_overlap",
+        "params": {
+          "mode": "half_open",
+          "buffer_min": 15,
+          "scope": "global"
+        }
+      }
+    }
+  ]
+}
