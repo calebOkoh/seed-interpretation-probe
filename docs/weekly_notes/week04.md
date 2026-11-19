@@ -12,8 +12,8 @@
 | Validation tests | `tests/test_week4.py` |
 | Test log (13/13 pass) | `logs/week04_tests.log` |
 
-Results: 6 supported pairs across 4 dev cases, all with a distinguishing input; 25 / 32 candidates rejected as
-nondistinguishing before each hit (see trace). Unsupported alternatives labeled and excluded: dev-01-C, dev-02-C.
+Results: 6 supported pairs across 4 dev cases, all with a distinguishing input; 64 of 70 candidates evaluated were rejected as
+nondistinguishing (see trace). Unsupported alternatives labeled and excluded: dev-01-C, dev-02-C.
 
 ## Verification (Task B · P1-04B) — criterion: *Tests detect invalid or nondistinguishing examples*
 | Check | Test | Result |
