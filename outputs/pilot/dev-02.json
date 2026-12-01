@@ -1,0 +1,389 @@
+{
+  "case_id": "dev-02",
+  "seed_version": "1.0.0",
+  "ambiguity": "Does the 50-guest limit cap how many guests are in the hall at the same moment, or the total number of guests booked into the hall across the whole day?",
+  "alternatives": {
+    "total": 2,
+    "supported": 2
+  },
+  "pairs_offered": 1,
+  "original": {
+    "case_id": "dev-02",
+    "seed_version": "1.0.0",
+    "condition": "original",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 0,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": []
+  },
+  "question_only": {
+    "case_id": "dev-02",
+    "seed_version": "1.0.0",
+    "condition": "question_only",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 1,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": [
+      {
+        "form": "question",
+        "asked": "Does the 50-guest limit cap how many guests are in the hall at the same moment, or the total number of guests booked into the hall across the whole day?",
+        "prompt_provenance": {
+          "prompts": [
+            "shared/owner-question"
+          ],
+          "digests": {
+            "shared/owner-question": "a8d20811cbe0ebc5"
+          }
+        },
+        "answer": "The 50-guest cap is a simultaneous-occupancy limit \u2014 at most 50 guests in the hall at any one moment. Bookings in different time slots don't add together, so the hall can host well over 50 guests across a full day.",
+        "decided": true,
+        "confidence": "high",
+        "resolves_to": null,
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "2aed319b3aeec539",
+          "request_id": "a12a568d-9a4b-434b-a2b4-8a7d46f12918",
+          "replayed": true,
+          "cost_usd": 0.081355
+        }
+      }
+    ]
+  },
+  "counterexample": {
+    "case_id": "dev-02",
+    "seed_version": "1.0.0",
+    "condition": "counterexample",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 1,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": [
+      {
+        "form": "counterexample",
+        "pair": [
+          "dev-02-A",
+          "dev-02-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 540,
+                "end": 600,
+                "party": 10
+              },
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 840,
+                "end": 900,
+                "party": 20
+              }
+            ]
+          },
+          "request": {
+            "resource": "HALL",
+            "day": 0,
+            "start": 570,
+            "end": 630,
+            "party": 30
+          }
+        },
+        "outcomes": {
+          "dev-02-A": "accept",
+          "dev-02-B": "reject"
+        },
+        "prompt_provenance": {
+          "prompts": [
+            "shared/owner-counterexample"
+          ],
+          "digests": {
+            "shared/owner-counterexample": "9e55653e072ee61e"
+          }
+        },
+        "verdict": "reject",
+        "reasoning": "The Lakeside Hall is a single venue booked by one group at a time, so the requested 09:30-10:30 slot conflicts with the existing 09:00-10:00 booking and must be refused; the 50-guest figure is a cap on the size of a booking, not a licence to seat two groups together.",
+        "confidence": "high",
+        "decided": true,
+        "resolves_to": "dev-02-B",
+        "eliminates": [
+          "dev-02-A"
+        ],
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "6d866e946896e41d",
+          "request_id": "5ea914c6-40b5-442f-86c9-ebc501b47813",
+          "replayed": true,
+          "cost_usd": 0.09012
+        }
+      }
+    ],
+    "resolved_reading": "dev-02-B"
+  },
+  "label": {
+    "case_id": "dev-02",
+    "seed_version": "1.0.0",
+    "status": "surrogate_confirmed",
+    "confirmed_by": "intent-owner surrogate (frozen persona)",
+    "protocol": {
+      "passes": 3,
+      "requested_repeats": 3,
+      "rule": "strict majority of independent passes on disjoint inputs"
+    },
+    "pass_readings": [
+      "dev-02-A",
+      "dev-02-B",
+      "dev-02-B"
+    ],
+    "agreement": 0.667,
+    "consistent": false,
+    "intended_reading": "dev-02-B",
+    "intended_rule": {
+      "template": "capacity",
+      "params": {
+        "limit": 50,
+        "aggregation": "daily_total",
+        "comparison": "le"
+      }
+    },
+    "label_inputs": [
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 540,
+              "end": 600,
+              "party": 10
+            },
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 840,
+              "end": 900,
+              "party": 20
+            }
+          ]
+        },
+        "request": {
+          "resource": "HALL",
+          "day": 0,
+          "start": 720,
+          "end": 780,
+          "party": 30
+        }
+      },
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 540,
+              "end": 600,
+              "party": 10
+            },
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 840,
+              "end": 900,
+              "party": 30
+            }
+          ]
+        },
+        "request": {
+          "resource": "HALL",
+          "day": 0,
+          "start": 570,
+          "end": 630,
+          "party": 20
+        }
+      },
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 540,
+              "end": 600,
+              "party": 10
+            },
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 840,
+              "end": 900,
+              "party": 30
+            }
+          ]
+        },
+        "request": {
+          "resource": "HALL",
+          "day": 0,
+          "start": 570,
+          "end": 630,
+          "party": 30
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "pair": [
+          "dev-02-A",
+          "dev-02-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 540,
+                "end": 600,
+                "party": 10
+              },
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 840,
+                "end": 900,
+                "party": 20
+              }
+            ]
+          },
+          "request": {
+            "resource": "HALL",
+            "day": 0,
+            "start": 720,
+            "end": 780,
+            "party": 30
+          }
+        },
+        "verdict": "accept",
+        "reasoning": "The 50-guest limit is a limit on how many people are in the hall at one time, not a daily total, so a 30-guest booking from 12:00-13:00 is fine even though 30 other guests are booked in non-overlapping slots earlier and later that day. The slot falls inside 08:00-22:00, so nothing blocks it.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "45268a4a8df96150",
+          "request_id": "fb3f3291-f219-4ce1-9226-2b1466dfb7b3",
+          "replayed": true,
+          "cost_usd": 0.087645
+        }
+      },
+      {
+        "pair": [
+          "dev-02-A",
+          "dev-02-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 540,
+                "end": 600,
+                "party": 10
+              },
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 840,
+                "end": 900,
+                "party": 30
+              }
+            ]
+          },
+          "request": {
+            "resource": "HALL",
+            "day": 0,
+            "start": 570,
+            "end": 630,
+            "party": 20
+          }
+        },
+        "verdict": "reject",
+        "reasoning": "The Lakeside Hall is a single room, and an ordinary hall booking gives the group exclusive use of it for the slot, so a request running 09:30-10:30 cannot be granted while another group holds 09:00-10:00. The 50-guest limit caps the size of a group in the hall; it is not a licence to run two bookings at once just because their headcounts add up to less than 50.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "d814c83806a47bc4",
+          "request_id": "b038571f-68e4-4e31-8aad-7497f0d67059",
+          "replayed": true,
+          "cost_usd": 0.09011
+        }
+      },
+      {
+        "pair": [
+          "dev-02-A",
+          "dev-02-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 540,
+                "end": 600,
+                "party": 10
+              },
+              {
+                "resource": "HALL",
+                "day": 0,
+                "start": 840,
+                "end": 900,
+                "party": 30
+              }
+            ]
+          },
+          "request": {
+            "resource": "HALL",
+            "day": 0,
+            "start": 570,
+            "end": 630,
+            "party": 30
+          }
+        },
+        "verdict": "reject",
+        "reasoning": "The Lakeside Hall is a single room booked for exclusive use by one group at a time, so the requested 09:30-10:30 slot conflicts with the existing 09:00-10:00 booking regardless of the combined party size staying under 50. The 50-guest limit caps the size of a single booking; it is not a shared-occupancy budget.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "e73c5a57c3905ed1",
+          "request_id": "3c43e7f6-4191-4832-b5c6-8c18f115cf34",
+          "replayed": true,
+          "cost_usd": 0.09047
+        }
+      }
+    ]
+  },
+  "export_findings": [],
+  "leakage_findings": [],
+  "label_agrees_with_clarification": true
+}

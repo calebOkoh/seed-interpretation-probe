@@ -1,0 +1,340 @@
+{
+  "case_id": "dev-01",
+  "seed_version": "1.0.0",
+  "ambiguity": "Does a new booking that merely touches an existing booking for the same room at its boundary (one ends exactly when the other begins) count as an overlap and get rejected?",
+  "alternatives": {
+    "total": 2,
+    "supported": 2
+  },
+  "pairs_offered": 1,
+  "original": {
+    "case_id": "dev-01",
+    "seed_version": "1.0.0",
+    "condition": "original",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 0,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": []
+  },
+  "question_only": {
+    "case_id": "dev-01",
+    "seed_version": "1.0.0",
+    "condition": "question_only",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 1,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": [
+      {
+        "form": "question",
+        "asked": "Does a new booking that merely touches an existing booking for the same room at its boundary (one ends exactly when the other begins) count as an overlap and get rejected?",
+        "prompt_provenance": {
+          "prompts": [
+            "shared/owner-question"
+          ],
+          "digests": {
+            "shared/owner-question": "a8d20811cbe0ebc5"
+          }
+        },
+        "answer": "No \u2014 touching at the boundary is not an overlap. A booking that starts exactly when an existing one ends is fine; slots are treated as including their start and excluding their end, so back-to-back bookings in the same room are accepted.",
+        "decided": true,
+        "confidence": "high",
+        "resolves_to": null,
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "78b8a1f5e67dce0e",
+          "request_id": "32a9cf9a-6f2e-4b18-8048-857283f49041",
+          "replayed": true,
+          "cost_usd": 0.08024
+        }
+      }
+    ]
+  },
+  "counterexample": {
+    "case_id": "dev-01",
+    "seed_version": "1.0.0",
+    "condition": "counterexample",
+    "owner": "surrogate",
+    "status": "surrogate_confirmed",
+    "budget": 3,
+    "interactions_used": 1,
+    "within_budget": true,
+    "unanswered": [],
+    "interactions": [
+      {
+        "form": "counterexample",
+        "pair": [
+          "dev-01-A",
+          "dev-01-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "R1",
+                "day": 0,
+                "start": 600,
+                "end": 660,
+                "party": 1
+              }
+            ]
+          },
+          "request": {
+            "resource": "R1",
+            "day": 0,
+            "start": 540,
+            "end": 600,
+            "party": 1
+          }
+        },
+        "outcomes": {
+          "dev-01-A": "accept",
+          "dev-01-B": "reject"
+        },
+        "prompt_provenance": {
+          "prompts": [
+            "shared/owner-counterexample"
+          ],
+          "digests": {
+            "shared/owner-counterexample": "9e55653e072ee61e"
+          }
+        },
+        "verdict": "accept",
+        "reasoning": "The requested slot ends exactly when the existing one begins, so the two bookings are back-to-back rather than overlapping \u2014 no moment of time is claimed twice for R1. Ordinary room-booking practice treats touching endpoints as adjacent, and the same party holding consecutive slots is normal use, not a conflict.",
+        "confidence": "high",
+        "decided": true,
+        "resolves_to": "dev-01-A",
+        "eliminates": [
+          "dev-01-B"
+        ],
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "2aba5483c4062ec7",
+          "request_id": "e24dd8cb-fb3d-4b0e-928c-aea12ed79189",
+          "replayed": true,
+          "cost_usd": 0.08397
+        }
+      }
+    ],
+    "resolved_reading": "dev-01-A"
+  },
+  "label": {
+    "case_id": "dev-01",
+    "seed_version": "1.0.0",
+    "status": "surrogate_confirmed",
+    "confirmed_by": "intent-owner surrogate (frozen persona)",
+    "protocol": {
+      "passes": 3,
+      "requested_repeats": 3,
+      "rule": "strict majority of independent passes on disjoint inputs"
+    },
+    "pass_readings": [
+      "dev-01-A",
+      "dev-01-A",
+      "dev-01-A"
+    ],
+    "agreement": 1.0,
+    "consistent": true,
+    "intended_reading": "dev-01-A",
+    "intended_rule": {
+      "template": "interval_overlap",
+      "params": {
+        "mode": "half_open",
+        "buffer_min": 0,
+        "scope": "per_resource"
+      }
+    },
+    "label_inputs": [
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "R1",
+              "day": 0,
+              "start": 600,
+              "end": 660,
+              "party": 1
+            }
+          ]
+        },
+        "request": {
+          "resource": "R1",
+          "day": 0,
+          "start": 570,
+          "end": 600,
+          "party": 1
+        }
+      },
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "R1",
+              "day": 0,
+              "start": 600,
+              "end": 660,
+              "party": 1
+            }
+          ]
+        },
+        "request": {
+          "resource": "R1",
+          "day": 0,
+          "start": 660,
+          "end": 690,
+          "party": 1
+        }
+      },
+      {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "R1",
+              "day": 0,
+              "start": 600,
+              "end": 660,
+              "party": 1
+            }
+          ]
+        },
+        "request": {
+          "resource": "R1",
+          "day": 0,
+          "start": 660,
+          "end": 720,
+          "party": 1
+        }
+      }
+    ],
+    "verdicts": [
+      {
+        "pair": [
+          "dev-01-A",
+          "dev-01-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "R1",
+                "day": 0,
+                "start": 600,
+                "end": 660,
+                "party": 1
+              }
+            ]
+          },
+          "request": {
+            "resource": "R1",
+            "day": 0,
+            "start": 570,
+            "end": 600,
+            "party": 1
+          }
+        },
+        "verdict": "accept",
+        "reasoning": "The requested slot ends exactly when the existing one begins, so the two share only a boundary instant and no booked time in common; back-to-back bookings in the same room are normal and expected in a meeting-room facility.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "af26cbdfa8ad42a2",
+          "request_id": "88051763-5333-40aa-948d-eb72cfca15ce",
+          "replayed": true,
+          "cost_usd": 0.08439
+        }
+      },
+      {
+        "pair": [
+          "dev-01-A",
+          "dev-01-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "R1",
+                "day": 0,
+                "start": 600,
+                "end": 660,
+                "party": 1
+              }
+            ]
+          },
+          "request": {
+            "resource": "R1",
+            "day": 0,
+            "start": 660,
+            "end": 690,
+            "party": 1
+          }
+        },
+        "verdict": "accept",
+        "reasoning": "Back-to-back bookings are normal in a meeting-room facility: a slot ending at 11:00 and one starting at 11:00 share only the boundary instant and do not occupy the room at the same time. Time slots should be treated as half-open, so touching endpoints are not an overlap.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "3ca669fcbb54efc8",
+          "request_id": "c5c039c7-8b19-42b5-9d68-3f1a53e2de9e",
+          "replayed": true,
+          "cost_usd": 0.085955
+        }
+      },
+      {
+        "pair": [
+          "dev-01-A",
+          "dev-01-B"
+        ],
+        "example": {
+          "state": {
+            "today": 0,
+            "bookings": [
+              {
+                "resource": "R1",
+                "day": 0,
+                "start": 600,
+                "end": 660,
+                "party": 1
+              }
+            ]
+          },
+          "request": {
+            "resource": "R1",
+            "day": 0,
+            "start": 660,
+            "end": 720,
+            "party": 1
+          }
+        },
+        "verdict": "accept",
+        "reasoning": "Back-to-back slots do not overlap \u2014 the first booking ends exactly when the second begins, so no instant of time belongs to both. Slot boundaries are shared endpoints, and an operator would expect a room to be bookable for 11:00-12:00 right after a 10:00-11:00 meeting.",
+        "confidence": "high",
+        "provenance": {
+          "backend": "cli",
+          "model": "claude-opus-5",
+          "digest": "3712439f2250e75f",
+          "request_id": "ab5b527f-b53b-4aaa-af5c-04396a6c1003",
+          "replayed": true,
+          "cost_usd": 0.082485
+        }
+      }
+    ]
+  },
+  "export_findings": [],
+  "leakage_findings": [],
+  "label_agrees_with_clarification": true
+}
