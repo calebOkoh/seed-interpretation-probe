@@ -1,0 +1,77 @@
+{
+  "case_id": "dev-02",
+  "seed_version": "1.0.0",
+  "condition": "counterexample",
+  "owner": "surrogate",
+  "status": "surrogate_confirmed",
+  "budget": 3,
+  "interactions_used": 1,
+  "within_budget": true,
+  "unanswered": [],
+  "interactions": [
+    {
+      "form": "counterexample",
+      "pair": [
+        "dev-02-A",
+        "dev-02-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": [
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 540,
+              "end": 600,
+              "party": 10
+            },
+            {
+              "resource": "HALL",
+              "day": 0,
+              "start": 840,
+              "end": 900,
+              "party": 20
+            }
+          ]
+        },
+        "request": {
+          "resource": "HALL",
+          "day": 0,
+          "start": 570,
+          "end": 630,
+          "party": 30
+        }
+      },
+      "outcomes": {
+        "dev-02-A": "accept",
+        "dev-02-B": "reject"
+      },
+      "prompt_provenance": {
+        "prompts": [
+          "shared/owner-counterexample"
+        ],
+        "digests": {
+          "shared/owner-counterexample": "9e55653e072ee61e"
+        }
+      },
+      "verdict": "reject",
+      "reasoning": "The Lakeside Hall is a single venue booked by one group at a time, so the requested 09:30-10:30 slot conflicts with the existing 09:00-10:00 booking and must be refused; the 50-guest figure is a cap on the size of a booking, not a licence to seat two groups together.",
+      "confidence": "high",
+      "decided": true,
+      "resolves_to": "dev-02-B",
+      "eliminates": [
+        "dev-02-A"
+      ],
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "6d866e946896e41d",
+        "request_id": "5ea914c6-40b5-442f-86c9-ebc501b47813",
+        "replayed": true,
+        "cost_usd": 0.09012
+      }
+    }
+  ],
+  "resolved_reading": "dev-02-B"
+}

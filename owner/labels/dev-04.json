@@ -1,0 +1,299 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "status": "surrogate_confirmed",
+  "confirmed_by": "intent-owner surrogate (frozen persona)",
+  "protocol": {
+    "passes": 3,
+    "requested_repeats": 3,
+    "rule": "strict majority of independent passes on disjoint inputs"
+  },
+  "pass_readings": [
+    "dev-04-B",
+    "dev-04-B",
+    "dev-04-A"
+  ],
+  "agreement": 0.667,
+  "consistent": false,
+  "intended_reading": "dev-04-B",
+  "intended_rule": {
+    "template": "advance_window",
+    "params": {
+      "max_days": 30,
+      "anchor": "end",
+      "inclusive": true
+    }
+  },
+  "label_inputs": [
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 28,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 31
+      }
+    },
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 28,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 33
+      }
+    },
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 29,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 31
+      }
+    },
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 29,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 32
+      }
+    },
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 29,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 34
+      }
+    },
+    {
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 30,
+        "start": 540,
+        "end": 1020,
+        "party": 1
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 28,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 31
+        }
+      },
+      "verdict": "reject",
+      "reasoning": "The 30-day limit is a booking horizon on the desk-days being held, not merely on the start date, so no part of a reservation may fall beyond day 30; this request asks to hold D1 on day 31. The operator would expect the user to shorten it to day 28-30 and book day 31 later.",
+      "confidence": "high",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "a6d19d934adedd8d",
+        "request_id": "e5d0b097-6899-47f6-9a6a-fe9d92a9fb0a",
+        "replayed": true,
+        "cost_usd": 0.08853
+      }
+    },
+    {
+      "pair": [
+        "dev-04-B",
+        "dev-04-C"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 28,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 33
+        }
+      },
+      "verdict": "reject",
+      "reasoning": "The 30-day limit is a booking horizon on the desk itself, not just on the start date, so no part of a reservation may fall beyond day 30; this request holds D1 through day 33. The operator would tell the user to rebook the tail end once it comes inside the window.",
+      "confidence": "medium",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "a7c16493a23c64e2",
+        "request_id": "a2c2443e-9fd3-48cc-8bab-6ca2ecd76627",
+        "replayed": true,
+        "cost_usd": 0.090805
+      }
+    },
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 29,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 31
+        }
+      },
+      "verdict": "reject",
+      "reasoning": "The 30-day horizon applies to every day a desk is held, not just the start date, so a reservation running through day 31 is out of range and should be rejected (the operator would accept day 29-30 and ask the requester to book the remainder later). Reading it as a start-date-only limit would let anyone hold a desk indefinitely by starting on day 30, which defeats the rule I wrote.",
+      "confidence": "high",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "5ec2b8eebb070a59",
+        "request_id": "7533eadd-a254-48ea-b499-10c410147896",
+        "replayed": true,
+        "cost_usd": 0.09467
+      }
+    },
+    {
+      "pair": [
+        "dev-04-B",
+        "dev-04-C"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 29,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 32
+        }
+      },
+      "verdict": "reject",
+      "reasoning": "The 30-day advance limit caps how far out a reservation may reach, so a booking that runs to day 32 falls outside the window and must be refused in full; the operator's intent is that nothing be held beyond 30 days from today, not merely that it start within 30 days.",
+      "confidence": "medium",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "39b68d175ab631fa",
+        "request_id": "f7f577b0-3b51-42e2-8895-68c57b5dbfa7",
+        "replayed": true,
+        "cost_usd": 0.081715
+      }
+    },
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-B"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 29,
+          "start": 540,
+          "end": 1020,
+          "party": 1,
+          "end_day": 34
+        }
+      },
+      "verdict": "accept",
+      "reasoning": "The 30-day limit governs how far ahead a reservation may begin, not how far its end may fall; since the specification explicitly permits multi-day spans, a booking that starts on day 29 may legitimately run through day 34.",
+      "confidence": "high",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "2f9152032c2f3acd",
+        "request_id": "bade43d0-cac2-43df-b391-85af01859ced",
+        "replayed": true,
+        "cost_usd": 0.091575
+      }
+    },
+    {
+      "pair": [
+        "dev-04-A",
+        "dev-04-C"
+      ],
+      "example": {
+        "state": {
+          "today": 0,
+          "bookings": []
+        },
+        "request": {
+          "resource": "D1",
+          "day": 30,
+          "start": 540,
+          "end": 1020,
+          "party": 1
+        }
+      },
+      "verdict": "accept",
+      "reasoning": "\"Up to 30 days in advance\" is inclusive of the 30th day \u2014 an operator advertising a 30-day booking window means day 30 is the last bookable day, not the first rejected one. With no other bookings, D1 on day 30 for a party of 1 is within the window.",
+      "confidence": "high",
+      "provenance": {
+        "backend": "cli",
+        "model": "claude-opus-5",
+        "digest": "9c8ac08ba9b67a59",
+        "request_id": "98f126d5-e47a-44e3-a42c-2549fc011085",
+        "replayed": true,
+        "cost_usd": 0.08737
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 """Counterexample generator: search small input spaces for inputs on which two alternatives differ."""
 
+import json
 from itertools import combinations, product
 
 from .rules import DAY, decide
@@ -59,7 +60,9 @@ def candidates(case, templates):
             yield {"state": {"today": today, "bookings": [_bk(res[0], 540, 600, a, today), _bk(res[0], 840, 900, b, today)]},
                    "request": _bk(res[0], rstart, rstart + 60, party, today)}
     if {"advance_window"} & templates:
-        for day, span in product(range(today + 27, today + 33), (0, 1, 2)):
+        # Wide enough that each pair has several distinguishing inputs: one is spent asking the
+        # owner and the rest are held back for independent reference-intent passes and tests.
+        for day, span in product(range(today + 26, today + 35), (0, 1, 2, 3, 5)):
             yield {"state": {"today": today, "bookings": []},
                    "request": _bk(res[0], 540, 1020, 1, day, day + span if span else None)}
 
@@ -74,6 +77,25 @@ def generate(case, alt_a, alt_b):
             return {"example": ex, "outputs": verdict["outputs"], "tried": tried, "rejected": rejected}
         rejected += 1
     return {"example": None, "outputs": None, "tried": tried, "rejected": rejected}
+
+
+def distinguishing_examples(case, alt_a, alt_b, limit=5):
+    """Up to `limit` distinct valid distinguishing examples, simplest first.
+
+    Lets the study spend different inputs on different jobs: one to ask the owner, one to label the
+    reference intent, and others held back for protected tests, so no input does two jobs at once.
+    """
+    found, seen = [], set()
+    for ex in candidates(case, {alt_a["rule"]["template"], alt_b["rule"]["template"]}):
+        key = json.dumps(ex, sort_keys=True)
+        if key in seen:
+            continue
+        seen.add(key)
+        if check_counterexample(case, alt_a, alt_b, ex)["valid"]:
+            found.append(ex)
+            if len(found) == limit:
+                break
+    return found
 
 
 def generate_all(case, labeled_alternatives):
