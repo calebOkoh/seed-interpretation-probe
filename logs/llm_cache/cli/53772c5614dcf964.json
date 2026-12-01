@@ -1,0 +1,43 @@
+{
+  "digest": "53772c5614dcf964",
+  "tag": "probe/dev-01",
+  "backend": "cli",
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 16125,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1260,
+    "output_tokens_details": {
+      "thinking_tokens": 765
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16125,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1260,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 16125,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 16125
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "reported_cost_usd": 0.19448300000000002
+  },
+  "cost_usd": 0.112135,
+  "request_id": "0727b3ba-6fad-4bb7-8e83-035ac9b440eb",
+  "text": "```json\n{\n  \"ambiguity\": \"Does a new booking that merely touches an existing booking for the same room at its boundary (one ends exactly when the other begins) count as an overlap and get rejected?\",\n  \"alternatives\": [\n    {\n      \"id\": \"dev-01-A\",\n      \"label\": \"Back-to-back bookings are allowed: a booking ending exactly when another starts does not overlap\",\n      \"source_excerpt\": \"Meeting rooms are booked in time slots\",\n      \"rule\": {\n        \"template\": \"interval_overlap\",\n        \"params\": {\n          \"mode\": \"half_open\",\n          \"buffer_min\": 0,\n          \"scope\": \"per_resource\"\n        }\n      },\n      \"rationale\": \"Describing bookings as consecutive \\\"time slots\\\" supports treating each slot as half-open so adjacent slots in the same room are distinct rather than overlapping.\"\n    },\n    {\n      \"id\": \"dev-01-B\",\n      \"label\": \"Back-to-back bookings are rejected: sharing a boundary instant counts as overlapping\",\n      \"source_excerpt\": \"it overlaps an existing booking for the same room\",\n      \"rule\": {\n        \"template\": \"interval_overlap\",\n        \"params\": {\n          \"mode\": \"closed\",\n          \"buffer_min\": 0,\n          \"scope\": \"per_resource\"\n        }\n      },\n      \"rationale\": \"The unqualified rejection on \\\"overlaps\\\" for the same room supports closed intervals, where a shared endpoint is itself an overlap.\"\n    }\n  ]\n}\n```"
+}

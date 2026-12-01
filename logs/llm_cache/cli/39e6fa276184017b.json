@@ -1,0 +1,43 @@
+{
+  "digest": "39e6fa276184017b",
+  "tag": "owner/label/dev-04-r1-0",
+  "backend": "cli",
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 8011,
+    "cache_read_input_tokens": 8122,
+    "output_tokens": 502,
+    "output_tokens_details": {
+      "thinking_tokens": 376
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8011,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 8122,
+        "cache_creation_input_tokens": 8011,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 8011
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "reported_cost_usd": 0.09788000000000001
+  },
+  "cost_usd": 0.093225,
+  "request_id": "7e8e1587-894e-4d61-9169-ff83dd9e2be7",
+  "text": "```json\n{\n  \"verdict\": \"accept\",\n  \"reasoning\": \"The 30-day horizon limits how far ahead a reservation may be booked to start, and this one starts on day 30, which is inside the window; since reservations are explicitly allowed to span multiple days, a multi-day stay beginning at the edge of the window may run past it.\",\n  \"confidence\": \"medium\"\n}\n```"
+}

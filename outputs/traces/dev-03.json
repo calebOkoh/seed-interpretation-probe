@@ -2,13 +2,13 @@
   "case_id": "dev-03",
   "seed_version": "1.0.0",
   "seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
-  "ambiguity": "Does the 15-minute gap apply per room, or across the studio (one shared crew)?",
+  "ambiguity": "Does the 15-minute cleaning gap have to be respected separately within each room, or studio-wide between any two bookings regardless of room?",
   "schema_errors": [],
   "alternatives": [
     {
       "id": "dev-03-A",
-      "label": "Gap per room",
-      "source_excerpt": "needs 15 minutes between bookings",
+      "label": "The 15-minute gap applies within each room separately, so rooms A and B can be cleaned independently",
+      "source_excerpt": "two recording rooms, A and B",
       "rule": {
         "template": "interval_overlap",
         "params": {
@@ -17,13 +17,14 @@
           "scope": "per_resource"
         }
       },
+      "rationale": "Because the seed names two distinct rooms as the bookable things, the gap is checked only against other bookings of the same room.",
       "support": "supported",
       "support_reasons": []
     },
     {
       "id": "dev-03-B",
-      "label": "Gap across both rooms (shared crew)",
-      "source_excerpt": "The cleaning crew needs 15 minutes between bookings",
+      "label": "One crew serves the whole studio, so the 15-minute gap applies between any two bookings in either room",
+      "source_excerpt": "The cleaning crew needs 15 minutes between bookings.",
       "rule": {
         "template": "interval_overlap",
         "params": {
@@ -32,6 +33,7 @@
           "scope": "global"
         }
       },
+      "rationale": "The single cleaning crew is stated as a studio-level resource, so its 15 minutes is enforced across all bookings at once.",
       "support": "supported",
       "support_reasons": []
     }

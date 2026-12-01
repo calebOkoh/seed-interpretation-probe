@@ -1,0 +1,43 @@
+{
+  "digest": "6d866e946896e41d",
+  "tag": "owner/counterexample/dev-02-0",
+  "backend": "cli",
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7790,
+    "cache_read_input_tokens": 8122,
+    "output_tokens": 422,
+    "output_tokens_details": {
+      "thinking_tokens": 286
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7790,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 422,
+        "cache_read_input_tokens": 8122,
+        "cache_creation_input_tokens": 7790,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7790
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "reported_cost_usd": 0.093721
+  },
+  "cost_usd": 0.09012,
+  "request_id": "5ea914c6-40b5-442f-86c9-ebc501b47813",
+  "text": "```json\n{\n  \"verdict\": \"reject\",\n  \"reasoning\": \"The Lakeside Hall is a single venue booked by one group at a time, so the requested 09:30-10:30 slot conflicts with the existing 09:00-10:00 booking and must be refused; the 50-guest figure is a cap on the size of a booking, not a licence to seat two groups together.\",\n  \"confidence\": \"high\"\n}\n```"
+}

@@ -1,0 +1,43 @@
+{
+  "digest": "182275c9d2876d17",
+  "tag": "owner/counterexample/dev-04-1",
+  "backend": "cli",
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7649,
+    "cache_read_input_tokens": 8122,
+    "output_tokens": 538,
+    "output_tokens_details": {
+      "thinking_tokens": 420
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7649,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 538,
+        "cache_read_input_tokens": 8122,
+        "cache_creation_input_tokens": 7649,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7649
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "reported_cost_usd": 0.09516
+  },
+  "cost_usd": 0.092315,
+  "request_id": "6602d10b-6b18-4a8e-92a9-22a856d3e6a8",
+  "text": "```json\n{\n  \"verdict\": \"reject\",\n  \"reasoning\": \"The 30-day limit caps how far into the future a desk may be held, so every day of a reservation must fall within the window; this request would hold D1 on day 31. The operator should book days 26-30 and come back for day 31 once it is inside the window.\",\n  \"confidence\": \"medium\"\n}\n```"
+}

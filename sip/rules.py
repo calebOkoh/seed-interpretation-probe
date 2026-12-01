@@ -13,6 +13,30 @@ TEMPLATES = {
 }
 
 
+TEMPLATE_NOTES = {
+    "interval_overlap": "a new booking clashes with an existing one. `mode` half_open treats "
+                        "touching bookings as not overlapping, closed treats them as overlapping; "
+                        "`buffer_min` is a required gap in minutes; `scope` is per_resource or global.",
+    "capacity": "a limit on people. `limit` is the number; `aggregation` peak_concurrent counts "
+                "people present at the same moment, daily_total counts everyone booked that day; "
+                "`comparison` le means at most the limit, lt means strictly fewer.",
+    "advance_window": "how far ahead a booking may be made. `max_days` is the window; `anchor` "
+                      "start measures to the first day, end to the last day; `inclusive` true "
+                      "means exactly max_days ahead is allowed.",
+}
+
+
+def describe_templates():
+    """Human-readable template catalogue for prompts: names, meanings and permitted values."""
+    lines = []
+    for name, spec in TEMPLATES.items():
+        params = ", ".join(
+            f"{key}: one of {sorted(allowed)}" if isinstance(allowed, set) else f"{key}: {allowed.__name__}"
+            for key, allowed in spec.items())
+        lines.append(f"- `{name}` — {TEMPLATE_NOTES[name]}\n  params: {params}")
+    return "\n".join(lines)
+
+
 def check_params(template, params):
     """Return a list of problems with a rule template/params pair (empty if valid)."""
     if template not in TEMPLATES:

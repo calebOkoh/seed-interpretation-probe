@@ -2,13 +2,13 @@
   "case_id": "dev-01",
   "seed_version": "1.0.0",
   "seed_text": "Meeting rooms are booked in time slots. A new booking is rejected if it overlaps an existing booking for the same room.",
-  "ambiguity": "Does a booking that starts exactly when another ends 'overlap' it?",
+  "ambiguity": "Does a new booking that merely touches an existing booking for the same room at its boundary (one ends exactly when the other begins) count as an overlap and get rejected?",
   "schema_errors": [],
   "alternatives": [
     {
       "id": "dev-01-A",
-      "label": "Half-open slots: touching bookings do not overlap",
-      "source_excerpt": "overlaps an existing booking for the same room",
+      "label": "Back-to-back bookings are allowed: a booking ending exactly when another starts does not overlap",
+      "source_excerpt": "Meeting rooms are booked in time slots",
       "rule": {
         "template": "interval_overlap",
         "params": {
@@ -17,13 +17,14 @@
           "scope": "per_resource"
         }
       },
+      "rationale": "Describing bookings as consecutive \"time slots\" supports treating each slot as half-open so adjacent slots in the same room are distinct rather than overlapping.",
       "support": "supported",
       "support_reasons": []
     },
     {
       "id": "dev-01-B",
-      "label": "Closed slots: touching bookings overlap",
-      "source_excerpt": "overlaps an existing booking for the same room",
+      "label": "Back-to-back bookings are rejected: sharing a boundary instant counts as overlapping",
+      "source_excerpt": "it overlaps an existing booking for the same room",
       "rule": {
         "template": "interval_overlap",
         "params": {
@@ -32,25 +33,9 @@
           "scope": "per_resource"
         }
       },
+      "rationale": "The unqualified rejection on \"overlaps\" for the same room supports closed intervals, where a shared endpoint is itself an overlap.",
       "support": "supported",
       "support_reasons": []
-    },
-    {
-      "id": "dev-01-C",
-      "label": "Overlap checked across all rooms",
-      "source_excerpt": "rejected if it overlaps any booking in the building",
-      "rule": {
-        "template": "interval_overlap",
-        "params": {
-          "mode": "half_open",
-          "buffer_min": 0,
-          "scope": "global"
-        }
-      },
-      "support": "unsupported",
-      "support_reasons": [
-        "source excerpt not found in seed text"
-      ]
     }
   ],
   "counterexamples": [

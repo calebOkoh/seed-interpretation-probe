@@ -2,13 +2,13 @@
   "case_id": "dev-04",
   "seed_version": "1.0.0",
   "seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
-  "ambiguity": "Is the 30-day window measured to the start or the end of a multi-day reservation, and is day 30 included?",
+  "ambiguity": "For a reservation that spans multiple days, is the 30-day advance limit measured to the reservation's first day or to its last day (and is a booking landing exactly 30 days out allowed)?",
   "schema_errors": [],
   "alternatives": [
     {
       "id": "dev-04-A",
-      "label": "Start day within 30 days (inclusive)",
-      "source_excerpt": "up to 30 days in advance",
+      "label": "The window is measured to the reservation's first day, so a multi-day stay may extend past day 30",
+      "source_excerpt": "Desks can be reserved up to 30 days in advance.",
       "rule": {
         "template": "advance_window",
         "params": {
@@ -17,13 +17,14 @@
           "inclusive": true
         }
       },
+      "rationale": "\"reserved up to 30 days in advance\" describes when the act of reserving points to, so the limit is checked against the first day only.",
       "support": "supported",
       "support_reasons": []
     },
     {
       "id": "dev-04-B",
-      "label": "Whole reservation within 30 days (inclusive)",
-      "source_excerpt": "Reservations may span multiple days",
+      "label": "The window is measured to the reservation's last day, so the whole span must fall inside 30 days",
+      "source_excerpt": "Reservations may span multiple days.",
       "rule": {
         "template": "advance_window",
         "params": {
@@ -32,12 +33,13 @@
           "inclusive": true
         }
       },
+      "rationale": "Because a reservation is stated to be a multi-day object, the 30-day limit applies to the furthest day that object occupies.",
       "support": "supported",
       "support_reasons": []
     },
     {
       "id": "dev-04-C",
-      "label": "Start day strictly before day 30",
+      "label": "The window is measured to the first day but 30 days out is itself beyond the limit (strictly fewer than 30 days ahead)",
       "source_excerpt": "up to 30 days in advance",
       "rule": {
         "template": "advance_window",
@@ -47,6 +49,7 @@
           "inclusive": false
         }
       },
+      "rationale": "\"up to 30 days\" can bound the span exclusively, rejecting a first day exactly 30 days out that reading A accepts.",
       "support": "supported",
       "support_reasons": []
     }
@@ -64,7 +67,7 @@
         },
         "request": {
           "resource": "D1",
-          "day": 29,
+          "day": 26,
           "start": 540,
           "end": 1020,
           "party": 1,
@@ -75,8 +78,8 @@
         "dev-04-A": "accept",
         "dev-04-B": "reject"
       },
-      "tried": 9,
-      "rejected": 8
+      "tried": 5,
+      "rejected": 4
     },
     {
       "pair": [
@@ -100,8 +103,8 @@
         "dev-04-A": "accept",
         "dev-04-C": "reject"
       },
-      "tried": 10,
-      "rejected": 9
+      "tried": 21,
+      "rejected": 20
     },
     {
       "pair": [
@@ -115,7 +118,7 @@
         },
         "request": {
           "resource": "D1",
-          "day": 29,
+          "day": 26,
           "start": 540,
           "end": 1020,
           "party": 1,
@@ -126,8 +129,8 @@
         "dev-04-B": "reject",
         "dev-04-C": "accept"
       },
-      "tried": 9,
-      "rejected": 8
+      "tried": 5,
+      "rejected": 4
     }
   ]
 }

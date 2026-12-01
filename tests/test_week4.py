@@ -51,11 +51,20 @@ class RuleInterpreter(unittest.TestCase):
 
 class InterpretationSchema(unittest.TestCase):
     def test_unsupported_alternatives_labeled(self):
-        _, a = alts("dev-01")
-        self.assertEqual(a["dev-01-C"]["support"], "unsupported")
-        self.assertIn("source excerpt not found in seed text", a["dev-01-C"]["support_reasons"])
-        _, a = alts("dev-02")
-        self.assertEqual(a["dev-02-C"]["support"], "unsupported")
+        # Since Week 5 the alternatives are model-generated, so this asserts the labeling
+        # mechanism on an injected alternative rather than on a fixture that may not recur.
+        case, interp = load("dev-01")
+        interp = copy.deepcopy(interp)
+        interp["alternatives"].append({
+            "id": "dev-01-X", "label": "Overlap checked across every room",
+            "source_excerpt": "rejected if it overlaps any booking in the building",
+            "rule": {"template": "interval_overlap",
+                     "params": {"mode": "half_open", "buffer_min": 0, "scope": "global"}}})
+        labeled, errors = validate_interpretation_set(case, interp)
+        self.assertEqual(errors, [])
+        injected = {alt["id"]: alt for alt in labeled}["dev-01-X"]
+        self.assertEqual(injected["support"], "unsupported")
+        self.assertIn("source excerpt not found in seed text", injected["support_reasons"])
 
     def test_every_supported_excerpt_is_in_seed(self):
         for cid in DEV:

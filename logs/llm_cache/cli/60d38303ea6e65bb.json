@@ -1,0 +1,43 @@
+{
+  "digest": "60d38303ea6e65bb",
+  "tag": "probe/dev-02",
+  "backend": "cli",
+  "model": "claude-opus-5",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 29699,
+    "cache_read_input_tokens": 8122,
+    "output_tokens": 1800,
+    "output_tokens_details": {
+      "thinking_tokens": 1118
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29699,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 606,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 21530,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 21530
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "reported_cost_usd": 0.347804
+  },
+  "cost_usd": 0.234125,
+  "request_id": "0de42882-8383-4962-9156-54b11c612152",
+  "text": "```json\n{\n  \"case_id\": \"dev-02\",\n  \"seed_version\": \"1.0.0\",\n  \"ambiguity\": \"Does the 50-guest limit cap how many guests are in the hall at the same moment, or the total number of guests booked into the hall across the whole day?\",\n  \"alternatives\": [\n    {\n      \"id\": \"dev-02-A\",\n      \"label\": \"The limit is a same-moment occupancy cap: at most 50 guests may be present in the hall at any instant, so two non-overlapping bookings of 30 each on one day are both allowed\",\n      \"source_excerpt\": \"The Lakeside Hall holds at most 50 guests.\",\n      \"rule\": {\n        \"template\": \"capacity\",\n        \"params\": {\n          \"limit\": 50,\n          \"aggregation\": \"peak_concurrent\",\n          \"comparison\": \"le\"\n        }\n      },\n      \"rationale\": \"\\\"holds\\\" describes how many guests the physical hall can contain at one time, which maps to counting people present at the same moment with 50 itself permitted by \\\"at most\\\".\"\n    },\n    {\n      \"id\": \"dev-02-B\",\n      \"label\": \"The limit is a daily booking total: at most 50 guests may be booked into the hall per day across all slots, so two non-overlapping bookings of 30 each on one day cannot both be accepted\",\n      \"source_excerpt\": \"Groups may book any time slot between 08:00 and 22:00.\",\n      \"rule\": {\n        \"template\": \"capacity\",\n        \"params\": {\n          \"limit\": 50,\n          \"aggregation\": \"daily_total\",\n          \"comparison\": \"le\"\n        }\n      },\n      \"rationale\": \"Because multiple groups may each book some slot within the same 08:00\u201322:00 day and the seed attaches no per-slot qualifier to the 50, the limit can be read as a cap on everyone booked that day.\"\n    }\n  ]\n}\n```"
+}
