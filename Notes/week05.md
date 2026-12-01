@@ -154,11 +154,17 @@ Fairness and leakage, the other things P1-05A asks for:
 
 Full suite: `python3 -m unittest discover -s tests -t .` — 78 tests pass.
 
+### Reproducibility
+The whole week re-runs from the response cache with no model calls at all:
+`python3 start.py --week 5 --backend cli` (no `--live`) rebuilds every artifact, passes every test
+and leaves the working tree clean, because decision records carry no wall-clock field and each call
+is keyed by request digest. A cache miss in that mode raises rather than silently spending.
+
 ## Model calls actually made
 
 | Fact | Value |
 |---|---|
-| Logged calls | 37 (`logs/prompt_runs/`), 1 failed, 5 superseded by later protocol fixes and retained |
+| Logged calls | 37 (`logs/prompt_runs/`): 1 failed API attempt, 30 probe/owner calls, 1 executed P1-05B review, 5 superseded by later protocol fixes and retained |
 | Reported cost | $6.47 across all Week 5 calls, including the superseded ones and the executed P1-05B review |
 | Model | `claude-opus-5` |
 | Backend serving the probe and owner calls | `cli` |
