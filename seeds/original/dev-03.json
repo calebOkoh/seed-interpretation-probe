@@ -1,0 +1,38 @@
+{
+  "case_id": "dev-03",
+  "seed_version": "1.0.0",
+  "condition": "original",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
+  "revised_seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
+  "clarifications": [],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": [
+          {
+            "resource": "A",
+            "day": 0,
+            "start": 600,
+            "end": 660,
+            "party": 1
+          }
+        ]
+      },
+      "request": {
+        "resource": "A",
+        "day": 0,
+        "start": 665,
+        "end": 725,
+        "party": 1
+      },
+      "expected": "reject",
+      "why": "same room, 5-minute gap"
+    }
+  ],
+  "interactions_used": 0,
+  "unanswered": 0,
+  "added_chars": 0
+}

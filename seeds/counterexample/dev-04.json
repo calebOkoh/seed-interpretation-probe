@@ -1,0 +1,77 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "condition": "counterexample",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
+  "revised_seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.\n\nClarifications confirmed by the specification owner:\n- Existing: no existing bookings. Requested: D1 day 26-31 09:00-17:00 party 1. The owner ruled: reject. Reason: The 30-day horizon applies to every day a desk is held, not just the first day: a reservation running to day 31 claims the desk on a date that is more than 30 days out, which is exactly what the limit exists to prevent. Allowing multiple-day spans sets the shape of a reservation, not an exemption from the booking window.\n- Existing: no existing bookings. Requested: D1 day 27-32 09:00-17:00 party 1. The owner ruled: reject. Reason: The 30-day limit is a horizon on how far ahead a desk may be committed, so the entire reservation \u2014 not just its start \u2014 must fall within 30 days; days 31 and 32 lie outside it. The multi-day clause permits spans but does not extend the window.",
+  "clarifications": [
+    {
+      "from_interaction": 0,
+      "form": "counterexample",
+      "text": "Existing: no existing bookings. Requested: D1 day 26-31 09:00-17:00 party 1. The owner ruled: reject. Reason: The 30-day horizon applies to every day a desk is held, not just the first day: a reservation running to day 31 claims the desk on a date that is more than 30 days out, which is exactly what the limit exists to prevent. Allowing multiple-day spans sets the shape of a reservation, not an exemption from the booking window.",
+      "call_digest": "5983fe15aff219aa"
+    },
+    {
+      "from_interaction": 1,
+      "form": "counterexample",
+      "text": "Existing: no existing bookings. Requested: D1 day 27-32 09:00-17:00 party 1. The owner ruled: reject. Reason: The 30-day limit is a horizon on how far ahead a desk may be committed, so the entire reservation \u2014 not just its start \u2014 must fall within 30 days; days 31 and 32 lie outside it. The multi-day clause permits spans but does not extend the window.",
+      "call_digest": "fcc4d2bc1f263472"
+    }
+  ],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 10,
+        "start": 540,
+        "end": 1020,
+        "party": 1
+      },
+      "expected": "accept",
+      "why": "well inside window"
+    },
+    {
+      "source": "owner_decision:0",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 26,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 31
+      },
+      "expected": "reject",
+      "why": "owner ruling recorded during clarification"
+    },
+    {
+      "source": "owner_decision:1",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 27,
+        "start": 540,
+        "end": 1020,
+        "party": 1,
+        "end_day": 32
+      },
+      "expected": "reject",
+      "why": "owner ruling recorded during clarification"
+    }
+  ],
+  "interactions_used": 2,
+  "unanswered": 0,
+  "added_chars": 846
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "condition": "question_only",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
+  "revised_seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.\n\nClarifications confirmed by the specification owner:\n- Asked \"For a reservation that spans multiple days, is the 30-day advance limit measured to the reservation's first day or to its last day (and is a booking landing exactly 30 days out allowed)?\" \u2014 owner answered: Measure it to the reservation's first day: the start date must be no more than 30 days from the booking date, and a reservation starting exactly 30 days out is allowed, even if its later days fall past the 30-day mark.",
+  "clarifications": [
+    {
+      "from_interaction": 0,
+      "form": "question",
+      "text": "Asked \"For a reservation that spans multiple days, is the 30-day advance limit measured to the reservation's first day or to its last day (and is a booking landing exactly 30 days out allowed)?\" \u2014 owner answered: Measure it to the reservation's first day: the start date must be no more than 30 days from the booking date, and a reservation starting exactly 30 days out is allowed, even if its later days fall past the 30-day mark.",
+      "call_digest": "43f3983103120ece"
+    }
+  ],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 10,
+        "start": 540,
+        "end": 1020,
+        "party": 1
+      },
+      "expected": "accept",
+      "why": "well inside window"
+    }
+  ],
+  "interactions_used": 1,
+  "unanswered": 0,
+  "added_chars": 488
+}

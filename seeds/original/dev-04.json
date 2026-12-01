@@ -1,0 +1,30 @@
+{
+  "case_id": "dev-04",
+  "seed_version": "1.0.0",
+  "condition": "original",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
+  "revised_seed_text": "Desks can be reserved up to 30 days in advance. Reservations may span multiple days.",
+  "clarifications": [],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "D1",
+        "day": 10,
+        "start": 540,
+        "end": 1020,
+        "party": 1
+      },
+      "expected": "accept",
+      "why": "well inside window"
+    }
+  ],
+  "interactions_used": 0,
+  "unanswered": 0,
+  "added_chars": 0
+}

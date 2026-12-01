@@ -1,0 +1,69 @@
+{
+  "case_id": "dev-03",
+  "seed_version": "1.0.0",
+  "condition": "counterexample",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.",
+  "revised_seed_text": "The studio has two recording rooms, A and B. The cleaning crew needs 15 minutes between bookings.\n\nClarifications confirmed by the specification owner:\n- Existing: A day 0 10:00-11:00 party 1. Requested: B day 0 09:00-10:00 party 1. The owner ruled: accept. Reason: The 15-minute gap exists so the cleaning crew can turn over a room between its bookings, so it only applies to consecutive bookings in the same room; here the two bookings are in different rooms, and a party is free to finish in B at 10:00 and start in A at 10:00.",
+  "clarifications": [
+    {
+      "from_interaction": 0,
+      "form": "counterexample",
+      "text": "Existing: A day 0 10:00-11:00 party 1. Requested: B day 0 09:00-10:00 party 1. The owner ruled: accept. Reason: The 15-minute gap exists so the cleaning crew can turn over a room between its bookings, so it only applies to consecutive bookings in the same room; here the two bookings are in different rooms, and a party is free to finish in B at 10:00 and start in A at 10:00.",
+      "call_digest": "dade492058789586"
+    }
+  ],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": [
+          {
+            "resource": "A",
+            "day": 0,
+            "start": 600,
+            "end": 660,
+            "party": 1
+          }
+        ]
+      },
+      "request": {
+        "resource": "A",
+        "day": 0,
+        "start": 665,
+        "end": 725,
+        "party": 1
+      },
+      "expected": "reject",
+      "why": "same room, 5-minute gap"
+    },
+    {
+      "source": "owner_decision:0",
+      "state": {
+        "today": 0,
+        "bookings": [
+          {
+            "resource": "A",
+            "day": 0,
+            "start": 600,
+            "end": 660,
+            "party": 1
+          }
+        ]
+      },
+      "request": {
+        "resource": "B",
+        "day": 0,
+        "start": 540,
+        "end": 600,
+        "party": 1
+      },
+      "expected": "accept",
+      "why": "owner ruling recorded during clarification"
+    }
+  ],
+  "interactions_used": 1,
+  "unanswered": 0,
+  "added_chars": 433
+}

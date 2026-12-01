@@ -1,0 +1,37 @@
+{
+  "case_id": "dev-02",
+  "seed_version": "1.0.0",
+  "condition": "question_only",
+  "owner_status": "surrogate_confirmed",
+  "seed_text": "The Lakeside Hall holds at most 50 guests. Groups may book any time slot between 08:00 and 22:00.",
+  "revised_seed_text": "The Lakeside Hall holds at most 50 guests. Groups may book any time slot between 08:00 and 22:00.\n\nClarifications confirmed by the specification owner:\n- Asked \"Does the 50-guest limit cap how many guests are in the hall at the same moment, or the total number of guests booked into the hall across the whole day?\" \u2014 owner answered: The 50-guest cap is a simultaneous-occupancy limit \u2014 at most 50 guests in the hall at any one moment. Bookings in different time slots don't add together, so the hall can host well over 50 guests across a full day.",
+  "clarifications": [
+    {
+      "from_interaction": 0,
+      "form": "question",
+      "text": "Asked \"Does the 50-guest limit cap how many guests are in the hall at the same moment, or the total number of guests booked into the hall across the whole day?\" \u2014 owner answered: The 50-guest cap is a simultaneous-occupancy limit \u2014 at most 50 guests in the hall at any one moment. Bookings in different time slots don't add together, so the hall can host well over 50 guests across a full day.",
+      "call_digest": "2aed319b3aeec539"
+    }
+  ],
+  "acceptance_examples": [
+    {
+      "source": "public_example",
+      "state": {
+        "today": 0,
+        "bookings": []
+      },
+      "request": {
+        "resource": "HALL",
+        "day": 0,
+        "start": 600,
+        "end": 660,
+        "party": 60
+      },
+      "expected": "reject",
+      "why": "single group above limit"
+    }
+  ],
+  "interactions_used": 1,
+  "unanswered": 0,
+  "added_chars": 450
+}
