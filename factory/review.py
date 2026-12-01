@@ -12,9 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 SECRET = re.compile(r"sk-ant-[A-Za-z0-9_\-]{10,}")
 PROTECTED_DIR = "cases/protected"
-# Modules allowed to read the protected final-evaluation cases. Everything else must not see them.
+# Modules allowed to name the protected final-evaluation cases. Everything else must not see them.
+# Declaring a file here is the audit trail: it says someone decided this file may refer to them.
+# The Week 5 tests appear because they assert the path is *absent* from what the model is shown.
+# `factory/review.py` is here because it is the file that defines the path it looks for.
 PROTECTED_READERS = {"sip/evaluation.py", "sip/freeze.py", "factory/weeks/week09.py",
-                     "tests/test_week09.py"}
+                     "tests/test_week09.py", "tests/test_week05.py", "factory/review.py"}
 
 
 def _text(path):

@@ -29,10 +29,10 @@ def run_week(week, *, live=False, backend="api", commit=True, merge=False, root=
     features = features_for(week)
     if not features:
         return {"week": week, "status": "no-features"}
-    if commit and not gitops.is_clean(root=root):
-        return {"week": week, "status": "blocked",
-                "error": "working tree is dirty; commit or stash before running the factory"}
-
+    # A dirty tree is normal: a week's source is uncommitted until its features commit it. Scope
+    # review is what keeps undeclared files out of the commits, so record the state, don't block.
+    dirty = [] if gitops.is_clean(root=root) else gitops.git("status", "--porcelain",
+                                                             root=root).splitlines()
     branch_state = ("skipped", gitops.current_branch(root=root))
     if commit:
         branch_state = gitops.ensure_branch(branch_for(week), base=base_for(week, root=root), root=root)
@@ -51,6 +51,7 @@ def run_week(week, *, live=False, backend="api", commit=True, merge=False, root=
     log_path = pipeline.write_run_log(week, records, root=root)
     summary = {"week": week, "branch": branch_state[1], "branch_state": branch_state[0],
                "features": len(records), "failed": failed, "live": live, "backend": backend,
+               "tree_dirty_at_start": len(dirty),
                "run_log": str(log_path.relative_to(root)),
                "status": "ok" if failed is None else "failed"}
 
