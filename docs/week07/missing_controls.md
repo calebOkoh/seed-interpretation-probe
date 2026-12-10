@@ -23,12 +23,12 @@ block.
 
 | # | Missing control | Consequence | Needed by |
 |---|---|---|---|
-| 1 | **Real coding agent.** The adapter is a deterministic offline stand-in (`simulated_agent: true`). | No success figure from this runner is a research finding. The per-condition success counts in the development run reflect the stand-in's guessing rule, nothing more. | Week 8 freeze |
+| 1 | ~~**Real coding agent.**~~ **CLOSED.** `sip/agent.py` drives `claude-haiku-5-5`: the seed goes out, generated `decide` code comes back, is executed against the public checks and retried within the same budget. 12 live builds recorded in `artifacts/week07/live_run.json`. The offline stand-in remains available for free, deterministic runs. | — | closed |
 | 2 | **Wall-clock and token caps.** `BUILD_LIMIT` caps attempts, not time or tokens. A live agent could exceed budget inside one attempt. | Unequal resource use between conditions would be invisible. | before any live run |
 | 3 | **Randomized condition order.** Builds currently run in a fixed condition order. The plan requires randomized order with the seed recorded (Week 9). | Order effects confounded with condition. | Week 9 |
 | 4 | **Protected-test scoring.** The runner scores against public checks only; final scoring by the protected set is not wired. | No behavioral-success metric yet. | Week 9 |
 | 5 | **Real owner decisions.** Clarified seeds come from the Week 5 pilot, whose answers are simulated. | Clarified conditions carry stand-in content. | owner rulings |
-| 6 | **Per-build usage records.** Tokens, latency and cost are not captured, because nothing is spent offline. | Cost metrics uncomputable for a live run. | before any live run |
+| 6 | ~~**Per-build usage records.**~~ **CLOSED** for live builds: tokens, latency and `request_id` are captured per attempt in `logs/prompt_runs/` and aggregated in the run summary. | — | closed |
 
 ## Verdict
 

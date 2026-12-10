@@ -19,7 +19,9 @@
 |---|---|---|---|
 | 1 | Controlled runner: fresh context, fixed budget, resettable workspace, evidence capture | `sip/runner.py`, `tests/test_runner.py` | `e1f1b61` |
 | 2 | Missing-controls audit and the 24-build development run | `docs/week07/missing_controls.md`, `artifacts/week07/runner_development_run.json` | `2f7e454` |
-| 3 | Runner exposed through the single entry point (`start.py --run`, version 0.7.0) | `start.py` | `4714289` |
+| 3 | Runner exposed through the single entry point (`start.py --run`) | `start.py` | `4714289` |
+| 4 | Live coding-agent adapter: real API calls, logged, sandboxed execution | `sip/agent.py` | see below |
+| 5 | Live controlled builds with public/hidden check split | `sip/live.py`, `artifacts/week07/live_run.json` | see below |
 
 ## Verification (Task B)
 
@@ -55,7 +57,49 @@ exactly one thing — which seed text is handed to the agent — and nothing els
   parameter is absent, and the run reports `identical_public_feedback: true`.
 - **Evidence capture.** 12 failures retained across the run, each with the failing checks.
 
-## Honest reading of the success counts
+## Live coding agent (gap closed)
+
+The offline stand-in was replaced by a real coding agent: `sip/agent.py` sends the seed to
+`claude-haiku-5-5`, asks for a `decide(booking) -> str` implementation, executes the
+returned code against the public checks, and feeds failures back on the next attempt within
+the same 3-attempt budget. Every call is logged to `logs/prompt_runs/` with its
+`request_id`, usage and latency.
+
+Scoring is split so the comparison is honest: the four grid inputs on which both
+interpretations AGREE are the public development feedback, identical for all conditions and
+safe to show; the one input on which they DIFFER is withheld and used only to score whether
+the generated code matches the owner's confirmed intent.
+
+```
+$ python3 start.py --live
+builds 12 · model claude-haiku-5-5 · build_limit 3
+identical_budgets true · identical_public_feedback true
+all_contexts_fresh true · all_workspaces_reset true
+public_pass_by_condition   : original 4, question_only 4, counterexample 4
+intent_match_by_condition  : original 2, question_only 3, counterexample 3
+scored_builds_by_condition : original 3, question_only 3, counterexample 3
+failures_retained 4 · usage 4,349 in / 10,063 out · 53.8 s
+```
+
+Per build:
+
+```
+DEV-01 all three conditions  intended=free   got=free    match=True
+DEV-02 all three conditions  intended=reject got=reject  match=True
+DEV-03 all three conditions  unscored (owner abstained)
+DEV-04 original       attempts=2  intended=false got=true   match=False
+DEV-04 question_only  attempts=2  intended=false got=false  match=True
+DEV-04 counterexample attempts=3  intended=false got=false  match=True
+```
+
+**What this is and is not.** It is evidence that the runner drives a real agent fairly and
+that the clarified seeds change generated behavior on at least one case (DEV-04, where the
+unclarified seed produced the wrong boundary behavior and both clarified seeds produced the
+right one). It is **not** a result: four development cases, one start each, simulated owner
+answers, and three of twelve builds unscored because the owner abstained on DEV-03. The
+final comparison is Week 9 on the eight sealed specifications.
+
+## Honest reading of the offline success counts
 
 `original 8 / question_only 6 / counterexample 6` is **not a finding**. The adapter is a
 deterministic offline stand-in whose guessing rule happens to match the unclarified default
@@ -64,9 +108,10 @@ caveat on every run. The number becomes meaningful only when a real coding agent
 
 ## Missing controls
 
-Six, recorded in `docs/week07/missing_controls.md`: real coding agent; wall-clock and token
-caps; randomized condition order (Week 9); protected-test scoring; real owner decisions;
-per-build usage records. None of them concern condition fairness, which is the criterion
+Five remain, recorded in `docs/week07/missing_controls.md`. The real coding agent is now
+**closed** (see above), and per-build usage records are captured for live builds. Still
+open: wall-clock and token caps; randomized condition order (Week 9); protected-test
+scoring; real owner decisions. None of them concern condition fairness, which is the criterion
 this week.
 
 ## Open items
