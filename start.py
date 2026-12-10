@@ -5,6 +5,7 @@ Standard library only, offline by default.
     python3 start.py --status     environment and case-set status
     python3 start.py --pilot      run both clarification workflows, write artifacts
     python3 start.py --examples   write one valid and one rejected counterexample artifact
+    python3 start.py --run        controlled agent builds across all three conditions
     python3 start.py --all        all of the above
 """
 
@@ -19,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "artifacts" / "week06"
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 
 def status() -> int:
@@ -62,6 +63,25 @@ def examples() -> int:
     print(f"rejected : {rejected.case_id} reason={rejected.reason}")
     print(f"artifact -> {(OUT / 'examples.json').relative_to(ROOT)}")
     return 0
+
+
+def run() -> int:
+    """Controlled agent builds across all three conditions."""
+    from sip.runner import development_run
+    summary = development_run()
+    out = ROOT / "artifacts" / "week07"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "runner_development_run.json").write_text(json.dumps(summary, indent=2) + "\n",
+                                                     encoding="utf-8")
+    headline = {k: summary[k] for k in (
+        "builds", "build_limit", "identical_budgets", "identical_public_feedback",
+        "all_contexts_fresh", "all_workspaces_reset", "owner_interaction_during_build",
+        "failures_retained", "success_by_condition", "simulated_agent")}
+    print(json.dumps(headline, indent=2))
+    print("NOTE: the agent adapter is a deterministic offline stand-in; per-condition "
+          "success counts are not research findings.")
+    print(f"artifact -> {(out / 'runner_development_run.json').relative_to(ROOT)}")
+    return 0 if summary["identical_budgets"] and summary["identical_public_feedback"] else 1
 
 
 def pilot() -> int:
@@ -112,6 +132,7 @@ def main() -> int:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--examples", action="store_true")
+    ap.add_argument("--run", action="store_true")
     ap.add_argument("--findings", action="store_true")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
@@ -119,7 +140,7 @@ def main() -> int:
         ap.print_help()
         return 0
     rc = 0
-    for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("findings", findings)):
+    for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("run", run), ("findings", findings)):
         if args.all or getattr(args, flag):
             print(f"\n=== {flag} ===")
             rc |= fn()

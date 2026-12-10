@@ -1,7 +1,7 @@
 {
   "status": "PRELIMINARY \u2014 pilot results on 4 development cases with simulated owner answers. Not final results.",
-  "generated_at": "2026-12-10T22:33:26+00:00",
-  "tool_version": "0.6.0",
+  "generated_at": "2026-12-10T22:37:42+00:00",
+  "tool_version": "0.7.0",
   "clarification_findings": {
     "by_condition": {
       "question_only": {
