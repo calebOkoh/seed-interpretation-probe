@@ -1,0 +1,38 @@
+{
+  "id": "FINAL-08",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Standard lodging convention: the departure date is the checkout day and is not an occupied night; Guest A's reservation (arrival June 1, departure June 3) occupies the nights of June 1 and June 2 only, so Guest B's June 3 arrival request for the same room is accepted.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A new guest's requested arrival date that falls strictly between another reservation's arrival and departure dates (e.g. June 2 for the Guest A reservation above) is rejected.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Guest A: arrival June 1, departure June 3. Guest B requests arrival June 3 for the same room.",
+      "expected": "Accepted.",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Guest A: arrival June 1, departure June 3. Guest C requests arrival June 2 for the same room.",
+      "expected": "Rejected (June 2 is an occupied night).",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

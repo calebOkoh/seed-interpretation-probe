@@ -1,0 +1,38 @@
+{
+  "id": "FINAL-06",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "owner_pending",
+      "statement": "Provisional decision pending instructor confirmation: 'at a time' is read as clock-time concurrency (interpretation A); the 3rd, non-overlapping reservation in the separating input is accepted.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A member who already holds 2 confirmed reservations overlapping a newly requested interval is rejected for that new request.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Member holds 2 confirmed, non-overlapping reservations next week; requests a 3rd reservation on a third day, non-overlapping with the other two.",
+      "expected": "Accepted under the provisional interpretation (flagged owner_pending).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Member holds 2 confirmed reservations overlapping 2:00-3:00 PM Tuesday; requests a 3rd reservation 2:30-3:30 PM Tuesday (overlaps both existing reservations).",
+      "expected": "Rejected.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

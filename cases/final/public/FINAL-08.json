@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-08",
+  "version": "1.0",
+  "split": "final",
+  "title": "Lodge departure-date handoff",
+  "seed": "A lodge reservation runs from an arrival date through a departure date. The lodge may not accept two overlapping reservations for the same room; a new reservation's arrival date must not fall on a night already occupied by another guest's reservation for that room.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "date",
+      "excerpt": "through a departure date",
+      "interpretation_a": "The departure date is not an occupied night: a reservation with arrival date D1 and departure date D2 occupies the nights D1 through D2-1 (D2 itself is the checkout day and is free for a new guest to arrive).",
+      "interpretation_b": "The departure date is an occupied night like any other: a reservation with arrival date D1 and departure date D2 occupies nights D1 through D2 inclusive, so D2 is still occupied and a new guest may not arrive that day.",
+      "separating_input": "Guest A reserves the room with arrival June 1 and departure June 3; Guest B requests arrival June 3 for the same room."
+    }
+  ]
+}

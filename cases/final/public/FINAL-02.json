@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-02",
+  "version": "1.0",
+  "split": "final",
+  "title": "Online cancellation fee window",
+  "seed": "Guests may cancel a reservation online at any time before its scheduled start. A cancellation fee equal to one hour's rate applies if the cancellation occurs within 24 hours of the reservation's start time. Cancellations made earlier are free of charge.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "interval",
+      "excerpt": "within 24 hours of the reservation's start time",
+      "interpretation_a": "'Within 24 hours' means the remaining time until start is strictly less than 24 hours; a cancellation made at exactly 24 hours before the start time is not within 24 hours, so it is free.",
+      "interpretation_b": "'Within 24 hours' means the remaining time until start is 24 hours or less; a cancellation made at exactly 24 hours before the start time counts as within 24 hours, so the fee applies.",
+      "separating_input": "A reservation starting Monday at 2:00 PM; cancellation submitted the preceding Sunday at exactly 2:00 PM."
+    }
+  ]
+}

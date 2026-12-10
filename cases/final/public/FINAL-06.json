@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-06",
+  "version": "1.0",
+  "split": "final",
+  "title": "Per-member active reservation limit",
+  "seed": "To keep usage fair, each member may hold at most 2 active reservations at a time across all resources. A reservation becomes active once confirmed and stops being active once its scheduled end time passes.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "capacity",
+      "excerpt": "at most 2 active reservations at a time",
+      "interpretation_a": "'At a time' refers to clock-time concurrency: the limit of 2 applies only to reservations whose scheduled intervals overlap at some instant; a member may hold any number of confirmed reservations as long as no more than 2 of them overlap at once.",
+      "interpretation_b": "'At a time' refers to the member's overall confirmed, not-yet-completed reservations, regardless of whether their intervals overlap; a member may never have more than 2 confirmed future reservations outstanding, even if none of them overlap each other.",
+      "separating_input": "A member already holds 2 confirmed reservations on different, non-overlapping days next week, and requests a 3rd reservation on a third day that also does not overlap either of the first two."
+    }
+  ]
+}

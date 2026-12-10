@@ -1,0 +1,46 @@
+{
+  "id": "FINAL-04",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Posted room capacity is a life-safety occupancy limit and counts every person physically present, including the organizer; a request for 12 attendees from an organizer who will also attend totals 13 occupants and is rejected.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A request for 10 attendees from an organizer who will not be physically present is accepted.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "12 attendees stated; organizer present in the room.",
+      "expected": "Rejected (13 total occupants exceeds capacity 12).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "11 attendees stated; organizer present in the room.",
+      "expected": "Accepted (12 total occupants).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T3",
+      "input": "10 attendees stated; organizer joining remotely, not physically present.",
+      "expected": "Accepted.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

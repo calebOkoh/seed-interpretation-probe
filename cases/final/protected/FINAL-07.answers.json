@@ -1,0 +1,38 @@
+{
+  "id": "FINAL-07",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Booking-system convention computes advance-booking windows by calendar-date difference, not exact elapsed hours; a request for 3:00 PM on the date 30 calendar days out, submitted at 9:00 AM today, is within the window and accepted.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A request for a date 31 calendar days from today is rejected regardless of time of day.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Submitted 9:00 AM today; requested slot 3:00 PM, 30 calendar days out (726 elapsed hours).",
+      "expected": "Accepted.",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Requested date 31 calendar days from today, any time of day.",
+      "expected": "Rejected.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

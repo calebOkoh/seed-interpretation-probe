@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-03",
+  "version": "1.0",
+  "split": "final",
+  "title": "Studio time billing increments",
+  "seed": "Studio time is billed in 30-minute increments. A reservation's total charge is computed from the number of 30-minute increments it occupies; a reservation that occupies part of an increment is billed for that increment at the standard per-increment rate.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "interval",
+      "excerpt": "a reservation that occupies part of an increment is billed for that increment",
+      "interpretation_a": "Any partial occupancy of a 30-minute increment is rounded up and billed as one full increment at the standard rate (a 45-minute reservation is billed for two increments, i.e. 60 minutes' worth).",
+      "interpretation_b": "A partial increment is billed proportionally for only the minutes actually occupied within it (a 45-minute reservation is billed for one full increment plus half the rate of a second increment).",
+      "separating_input": "A reservation lasting 45 minutes (one full 30-minute increment plus a 15-minute partial increment)."
+    }
+  ]
+}

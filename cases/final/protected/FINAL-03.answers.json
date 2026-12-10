@@ -1,0 +1,46 @@
+{
+  "id": "FINAL-03",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Standard increment-billing convention (as in parking, telecom and equipment-rental billing) rounds any partial increment up to a full increment; a 45-minute reservation is billed for two full 30-minute increments (60 minutes' worth).",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A reservation lasting exactly 60 minutes is billed for exactly two increments.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "45-minute reservation.",
+      "expected": "Billed for 2 increments (60 minutes' worth).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "61-minute reservation.",
+      "expected": "Billed for 3 increments (90 minutes' worth).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T3",
+      "input": "60-minute reservation.",
+      "expected": "Billed for 2 increments.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

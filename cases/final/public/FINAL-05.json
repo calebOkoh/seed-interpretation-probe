@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-05",
+  "version": "1.0",
+  "split": "final",
+  "title": "Shared microscope pool capacity",
+  "seed": "The equipment pool for Lab 3 has a capacity of 5 identical microscopes. A reservation specifies how many microscopes it needs for its time slot; the pool's capacity must not be exceeded.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "capacity",
+      "excerpt": "the pool's capacity must not be exceeded",
+      "interpretation_a": "The capacity constraint is enforced across all reservations whose time slots overlap: the sum of microscopes requested by any set of reservations with overlapping intervals must not exceed 5 at any instant.",
+      "interpretation_b": "The capacity constraint is enforced only within a single reservation: no single reservation may request more than 5 microscopes, but the system does not check the combined total against other overlapping reservations.",
+      "separating_input": "Two reservations, each requesting 3 microscopes, for the overlapping window 1:00 PM-2:00 PM on the same day (6 microscopes combined against a pool capacity of 5)."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "FINAL-05",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Capacity for a shared resource pool is enforced in aggregate across overlapping reservations: the sum of microscopes committed to any overlapping set of reservations must never exceed 5. The later of two overlapping reservations whose combined total would exceed 5 is rejected.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A single reservation requesting 6 microscopes is rejected regardless of overlap with anything else.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Reservation A: 3 microscopes, 1:00-2:00 PM, accepted first. Reservation B: 3 microscopes, 1:30-2:30 PM, submitted after A.",
+      "expected": "Reservation B is rejected (combined overlapping total of 6 exceeds capacity 5).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Reservation A: 3 microscopes, 1:00-2:00 PM. Reservation C: 2 microscopes, 3:00-4:00 PM (does not overlap A).",
+      "expected": "Both accepted (no overlapping instant exceeds capacity 5).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T3",
+      "input": "A single reservation requesting 6 microscopes.",
+      "expected": "Rejected.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-01",
+  "version": "1.0",
+  "split": "final",
+  "title": "Rehearsal studio blackout hours",
+  "seed": "The downtown studio operates as a shared rehearsal space. Equipment and room bookings are not accepted for blackout hours, which run between 10:00 PM and 6:00 AM daily, to allow overnight maintenance. All other hours are open to booking requests in 30-minute blocks.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "interval",
+      "excerpt": "between 10:00 PM and 6:00 AM",
+      "interpretation_a": "The blackout window is closed on both ends: a booking that would end exactly at 10:00 PM or start exactly at 6:00 AM is still rejected, because those boundary instants belong to the blackout period.",
+      "interpretation_b": "The blackout window is open at its boundaries: a booking ending exactly at 10:00 PM or starting exactly at 6:00 AM is accepted, because those boundary clock times belong to the open booking hours, not to the blackout period.",
+      "separating_input": "A request for the 9:30 PM-10:00 PM slot on a given day."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-04",
+  "version": "1.0",
+  "split": "final",
+  "title": "Conference room posted capacity",
+  "seed": "Conference Room B has a posted capacity of 12. A reservation request for Conference Room B must state the number of attendees; requests that would bring the room over its posted capacity are rejected.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "capacity",
+      "excerpt": "the number of attendees",
+      "interpretation_a": "'Attendees' means every person who will be physically present in the room during the reservation, including the organizer who books the room; the stated attendee count plus the organizer, if not already included in it, must not exceed 12.",
+      "interpretation_b": "'Attendees' refers only to guests invited by the organizer; the booking organizer is not counted against the posted capacity, so a request for 12 attendees plus the organizer (13 people total) is accepted.",
+      "separating_input": "A reservation request stating 12 attendees, submitted by an organizer who will also be physically present in the room."
+    }
+  ]
+}

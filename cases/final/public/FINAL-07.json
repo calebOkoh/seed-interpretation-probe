@@ -1,0 +1,17 @@
+{
+  "id": "FINAL-07",
+  "version": "1.0",
+  "split": "final",
+  "title": "Advance booking window",
+  "seed": "Reservations may be made up to 30 days in advance of the requested date. Requests for dates beyond that window are rejected until the window opens for that date.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "date",
+      "excerpt": "up to 30 days in advance",
+      "interpretation_a": "The 30-day window is computed by calendar-date difference: a request is within the window if the requested date is no more than 30 calendar days after today's date, regardless of the current time of day.",
+      "interpretation_b": "The 30-day window is computed as an exact 720-hour duration from the current timestamp: a request is within the window only if the requested date and time are no more than exactly 720 hours from the moment the request is submitted.",
+      "separating_input": "A request submitted at 9:00 AM today for a reservation slot at 3:00 PM on the calendar date exactly 30 days from today (726 elapsed hours)."
+    }
+  ]
+}

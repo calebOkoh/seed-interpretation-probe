@@ -1,0 +1,46 @@
+{
+  "id": "FINAL-02",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "Common cancellation-policy convention treats 'at least N hours before' as inclusive of exactly N hours: a cancellation made at exactly 24 hours before the start time is on time and free; the fee applies only once less than 24 hours remain.",
+      "resolves": [
+        "A1"
+      ]
+    },
+    {
+      "id": "F2",
+      "source": "canonical_rule",
+      "statement": "A cancellation made 10 hours before the start time incurs the fee.",
+      "resolves": []
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Cancel at exactly 24 hours 0 minutes before start.",
+      "expected": "No fee charged.",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Cancel 23 hours 59 minutes before start.",
+      "expected": "Fee charged (one hour's rate).",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "T3",
+      "input": "Cancel 10 hours before start.",
+      "expected": "Fee charged.",
+      "derives_from": [
+        "F2"
+      ]
+    }
+  ]
+}

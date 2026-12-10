@@ -1,0 +1,46 @@
+{
+  "id": "FINAL-01",
+  "version": "1.0",
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "source": "canonical_rule",
+      "statement": "A booking request fully inside the blackout window (for example 11:00 PM-1:00 AM) is rejected regardless of boundary interpretation.",
+      "resolves": []
+    },
+    {
+      "id": "F2",
+      "source": "owner_pending",
+      "statement": "The blackout window is closed at both boundaries: a booking ending exactly at 10:00 PM (e.g. 9:30 PM-10:00 PM) and a booking starting exactly at 6:00 AM (e.g. 6:00 AM-6:30 AM) are both rejected.",
+      "resolves": [
+        "A1"
+      ]
+    }
+  ],
+  "protected_tests": [
+    {
+      "id": "T1",
+      "input": "Booking request 9:30 PM-10:00 PM on Monday.",
+      "expected": "Rejected (end instant falls on the blackout boundary).",
+      "derives_from": [
+        "F2"
+      ]
+    },
+    {
+      "id": "T2",
+      "input": "Booking request 6:00 AM-6:30 AM on Monday.",
+      "expected": "Rejected (start instant falls on the blackout boundary).",
+      "derives_from": [
+        "F2"
+      ]
+    },
+    {
+      "id": "T3",
+      "input": "Booking request 11:00 PM-1:00 AM on Monday.",
+      "expected": "Rejected.",
+      "derives_from": [
+        "F1"
+      ]
+    }
+  ]
+}
