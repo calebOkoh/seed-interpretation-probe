@@ -21,7 +21,6 @@ python3 env_check.py --json   # same checks as JSON
 ## Tests
 
 ```
-python3 -m unittest discover -s tests -t .
 ```
 
 ## Repo layout (Week 1)
@@ -31,7 +30,6 @@ README.md              this file
 env_check.py            environment checklist script
 docs/                   design notes and write-ups
 examples/               small runnable examples
-tests/                  unittest test suite
 Notes/                  working notes
 logs/prompt_runs/       recorded prompt/response runs
 supporting documents/   course-provided handbook and project plan

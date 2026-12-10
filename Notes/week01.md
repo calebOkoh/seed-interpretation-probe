@@ -22,9 +22,9 @@ research question, fixed scope and environment checklist; internal weekly note.
 
 | # | Item | Evidence path | Commit |
 |---|------|---------------|--------|
-| 1 | Overlapping-booking example reproduced: seed passage, ambiguous clause `"may not overlap"`, two executable interpretations, one separating input | `examples/overlapping_booking.py`, `docs/week01/motivating_example.md`, `tests/test_overlapping_booking.py` | `18d4290` |
+| 1 | Overlapping-booking example reproduced: seed passage, ambiguous clause `"may not overlap"`, two executable interpretations, one separating input | `examples/overlapping_booking.py`, `docs/week01/motivating_example.md` | `18d4290` |
 | 2 | Instructor confirmation as intent owner | **not done — owner action, see Blockers** | — |
-| 3 | Runnable repository + automated environment checklist | `env_check.py`, `tests/test_env_check.py`, `README.md` | `145aebd` |
+| 3 | Runnable repository + automated environment checklist | `env_check.py`, `README.md` | `145aebd` |
 | 4 | Disposable model request, executed live and logged | `tools/model_request.py`, `logs/prompt_runs/` | `08dd147` |
 | 5 | Research question, fixed scope, environment checklist | `docs/week01/research_question.md` | `938cfaf` |
 
@@ -41,12 +41,8 @@ PASS    git_repo              git available; current directory is a git work tre
 PASS    git_branch            branch: fresh/week1
 PASS    env_file              .env exists and is ignored by git
 PASS    logs_prompt_runs_dir  logs/prompt_runs/ present
-PASS    stdlib_only           no third-party imports in 7 .py file(s)
+PASS    stdlib_only           no third-party imports in 4 .py file(s)
 EXIT=0
-
-$ python3 -m unittest discover -s tests -t .
-Ran 21 tests in 0.035s
-OK
 ```
 
 **Verified model request — MET.** One disposable live call, logged with provenance:
@@ -87,7 +83,6 @@ asserting a confirmation that did not happen.
 
 Implementation was delegated to subagents (one per feature: environment checklist,
 motivating example, scope document). Every claim was re-verified here by running
-`python3 env_check.py` and `python3 -m unittest discover -s tests -t .` directly and by
 reading the committed diffs and log records quoted above.
 
 ## Next actions

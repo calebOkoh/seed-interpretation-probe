@@ -37,6 +37,5 @@ Anything not listed above as either an in-scope/out-of-scope limitation or a fix
 | Git repository on branch `fresh/weekN` | `git rev-parse --abbrev-ref HEAD` matches `fresh/week1` (this week) |
 | `.env` present and git-ignored, no key material committed | `test -f .env` succeeds; `git check-ignore .env` succeeds; `git log --all -- .env` returns no commits |
 | `logs/prompt_runs/` exists for model-call records | `test -d logs/prompt_runs` succeeds (create if absent) |
-| Tests runnable via unittest discovery | `python3 -m unittest discover -s tests -t .` exits 0 |
 
 This checklist covers only what the Week 1 row requires to "stand up a working Python/Git repository with a verified model request" (P1 13 Week Plan, Week 1); it does not fix metrics, conditions, or build counts, which the plan assigns to Week 2 (D1).

@@ -99,4 +99,3 @@ questions.
 ## Pointers
 
 - Implementation: `examples/overlapping_booking.py`
-- Tests: `tests/test_overlapping_booking.py`
