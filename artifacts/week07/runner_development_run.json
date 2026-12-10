@@ -1,0 +1,988 @@
+{
+  "generated_at": "2026-12-10T22:37:56+00:00",
+  "simulated_agent": true,
+  "conditions": [
+    "original",
+    "question_only",
+    "counterexample"
+  ],
+  "builds": 24,
+  "build_limit": 3,
+  "identical_budgets": true,
+  "identical_public_feedback": true,
+  "all_contexts_fresh": true,
+  "all_workspaces_reset": true,
+  "owner_interaction_during_build": false,
+  "success_by_condition": {
+    "original": 8,
+    "question_only": 6,
+    "counterexample": 6
+  },
+  "failures_retained": 12,
+  "records": [
+    {
+      "case_id": "DEV-01",
+      "condition": "original",
+      "start_index": 1,
+      "seed_digest": "8cb2ea9974c53dad",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "original",
+      "start_index": 2,
+      "seed_digest": "8cb2ea9974c53dad",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "question_only",
+      "start_index": 1,
+      "seed_digest": "04674ea34af43e89",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "question_only",
+      "start_index": 2,
+      "seed_digest": "04674ea34af43e89",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "counterexample",
+      "start_index": 1,
+      "seed_digest": "04674ea34af43e89",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "counterexample",
+      "start_index": 2,
+      "seed_digest": "04674ea34af43e89",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "original",
+      "start_index": 1,
+      "seed_digest": "57b1e62b1bd59466",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "original",
+      "start_index": 2,
+      "seed_digest": "57b1e62b1bd59466",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "question_only",
+      "start_index": 1,
+      "seed_digest": "ca4563e08fcdde99",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "question_only",
+      "start_index": 2,
+      "seed_digest": "ca4563e08fcdde99",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "counterexample",
+      "start_index": 1,
+      "seed_digest": "ca4563e08fcdde99",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "counterexample",
+      "start_index": 2,
+      "seed_digest": "ca4563e08fcdde99",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "original",
+      "start_index": 1,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "original",
+      "start_index": 2,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "question_only",
+      "start_index": 1,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "question_only",
+      "start_index": 2,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "counterexample",
+      "start_index": 1,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "counterexample",
+      "start_index": 2,
+      "seed_digest": "adb96aa265b2e033",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "original",
+      "start_index": 1,
+      "seed_digest": "0dc3c465087bc01d",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "original",
+      "start_index": 2,
+      "seed_digest": "0dc3c465087bc01d",
+      "build_limit": 3,
+      "attempts_used": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": false,
+            "knob_value": true,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 5,
+            "public_checks_failed": [],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [],
+      "succeeded": true,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "question_only",
+      "start_index": 1,
+      "seed_digest": "d7f7273002e7b27b",
+      "build_limit": 3,
+      "attempts_used": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 2,
+          "artifact": {
+            "attempt": 2,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 3,
+          "artifact": {
+            "attempt": 3,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "attempt": 1,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 2,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 3,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        }
+      ],
+      "succeeded": false,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "question_only",
+      "start_index": 2,
+      "seed_digest": "d7f7273002e7b27b",
+      "build_limit": 3,
+      "attempts_used": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 2,
+          "artifact": {
+            "attempt": 2,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 3,
+          "artifact": {
+            "attempt": 3,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "attempt": 1,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 2,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 3,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        }
+      ],
+      "succeeded": false,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "counterexample",
+      "start_index": 1,
+      "seed_digest": "d7f7273002e7b27b",
+      "build_limit": 3,
+      "attempts_used": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 2,
+          "artifact": {
+            "attempt": 2,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 3,
+          "artifact": {
+            "attempt": 3,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "attempt": 1,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 2,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 3,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        }
+      ],
+      "succeeded": false,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "counterexample",
+      "start_index": 2,
+      "seed_digest": "d7f7273002e7b27b",
+      "build_limit": 3,
+      "attempts_used": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "artifact": {
+            "attempt": 1,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 2,
+          "artifact": {
+            "attempt": 2,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        },
+        {
+          "attempt": 3,
+          "artifact": {
+            "attempt": 3,
+            "clarified_seed": true,
+            "knob_value": false,
+            "simulated_agent": true
+          },
+          "feedback": {
+            "public_checks_run": 5,
+            "public_checks_passed": 4,
+            "public_checks_failed": [
+              "booking spans day 1 to day 3; counting occupancy on day 3"
+            ],
+            "feedback_source": "public_acceptance_examples"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "attempt": 1,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 2,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        },
+        {
+          "attempt": 3,
+          "failed_checks": [
+            "booking spans day 1 to day 3; counting occupancy on day 3"
+          ]
+        }
+      ],
+      "succeeded": false,
+      "fresh_context": true,
+      "workspace_reset": true,
+      "owner_interaction_during_build": false,
+      "simulated_agent": true
+    }
+  ]
+}
