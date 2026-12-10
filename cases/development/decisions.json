@@ -1,0 +1,10 @@
+{
+  "simulated": true,
+  "note": "Stand-in owner answers for the Week 5 pilot. The real rulings are deferred; nothing here may be treated as instructor-confirmed intent. DEV-03 is deliberately left unanswered to exercise the abstention path.",
+  "answers": {
+    "DEV-01": {"A1": {"status": "confirmed", "chosen": "a", "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge."}},
+    "DEV-02": {"A1": {"status": "confirmed", "chosen": "a", "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected."}},
+    "DEV-03": {"A1": {"status": "abstained", "chosen": null, "statement": ""}},
+    "DEV-04": {"A1": {"status": "confirmed", "chosen": "b", "statement": "The return day does not consume a slot; occupancy ends before the final day."}}
+  }
+}
