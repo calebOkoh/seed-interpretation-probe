@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T22:43:51+00:00",
+  "purpose": "week07 live coding-agent build",
+  "case_id": "DEV-02",
+  "condition": "counterexample",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "Specification:\nThe department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.\n\nClarifications confirmed by the intent owner:\n- The stated limit of three counts the new request, so a fourth overlapping request is rejected.\n\nWrite a Python function with this exact signature:\n\n    def decide(booking: dict) -> str\n\n`booking` has these keys: `limit`, `existing_overlapping`.\nReturn one of: `accept`, `reject`.\n\nRules:\n- Use only the standard library.\n- Define `decide` at module level. No other output.\n",
+  "status": "ok",
+  "request_id": "req_011ChtrWPPAoVwW3Cu2W8yhg",
+  "usage": {
+    "input_tokens": 260,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 247,
+    "output_tokens_details": {
+      "thinking_tokens": 124
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "latency_seconds": 1.519,
+  "response_text": "```python\ndef decide(booking: dict) -> str:\n    limit = booking[\"limit\"]\n    existing = booking[\"existing_overlapping\"]\n    # The limit counts the new request, so it is accepted only if\n    # existing overlapping reservations plus this one do not exceed the limit.\n    if existing + 1 <= limit:\n        return \"accept\"\n    return \"reject\"\n```"
+}

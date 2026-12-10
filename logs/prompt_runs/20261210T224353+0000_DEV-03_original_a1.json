@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T22:43:53+00:00",
+  "purpose": "week07 live coding-agent build",
+  "case_id": "DEV-03",
+  "condition": "original",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "Specification:\nReservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.\n\nWrite a Python function with this exact signature:\n\n    def decide(booking: dict) -> str\n\n`booking` has these keys: `window_days`, `submitted_at`, `use_at`.\nReturn one of: `accept`, `reject`.\n\nRules:\n- Use only the standard library.\n- Define `decide` at module level. No other output.\n",
+  "status": "ok",
+  "request_id": "req_011ChtrWVayjw2Gs9vdAFQFA",
+  "usage": {
+    "input_tokens": 213,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 870,
+    "output_tokens_details": {
+      "thinking_tokens": 429
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "latency_seconds": 3.861,
+  "response_text": "```python\nfrom datetime import date, datetime, timedelta\n\ndef _to_dt(value):\n    if isinstance(value, datetime):\n        return value\n    if isinstance(value, date):\n        return datetime(value.year, value.month, value.day)\n    if isinstance(value, str):\n        s = value.strip()\n        if s.endswith(\"Z\"):\n            s = s[:-1] + \"+00:00\"\n        try:\n            return datetime.fromisoformat(s)\n        except ValueError:\n            return datetime.combine(date.fromisoformat(s), datetime.min.time())\n    raise TypeError(\"unsupported date value\")\n\ndef decide(booking: dict) -> str:\n    window_days = booking.get(\"window_days\", 30)\n    submitted = _to_dt(booking[\"submitted_at\"])\n    use = _to_dt(booking[\"use_at\"])\n\n    if submitted.tzinfo is not None and use.tzinfo is None:\n        use = use.replace(tzinfo=submitted.tzinfo)\n    elif use.tzinfo is not None and submitted.tzinfo is None:\n        submitted = submitted.replace(tzinfo=use.tzinfo)\n\n    days_before_use = (use - submitted) / timedelta(days=1)\n\n    if 0 <= days_before_use <= window_days:\n        return \"accept\"\n    return \"reject\"\n```"
+}

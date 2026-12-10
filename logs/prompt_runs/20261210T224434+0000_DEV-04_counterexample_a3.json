@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T22:44:34+00:00",
+  "purpose": "week07 live coding-agent build",
+  "case_id": "DEV-04",
+  "condition": "counterexample",
+  "attempt": 3,
+  "model": "claude-haiku-5-5",
+  "prompt": "Specification:\nUp to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.\n\nClarifications confirmed by the intent owner:\n- The return day does not consume a slot; occupancy ends before the final day.\n\nWrite a Python function with this exact signature:\n\n    def decide(booking: dict) -> str\n\n`booking` has these keys: `start_day`, `end_day`, `counted_day`.\nReturn one of: `true`, `false`.\n\nRules:\n- Use only the standard library.\n- Define `decide` at module level. No other output.\n\nThe previous attempt failed these public checks; fix them:\n- booking spans day 1 to day 3; counting occupancy on day 0 -> got 'true', expected 'false'\n- booking spans day 1 to day 3; counting occupancy on day 4 -> got 'true', expected 'false'",
+  "status": "ok",
+  "request_id": "req_011ChtrZXGGVFvErZQMv2iMG",
+  "usage": {
+    "input_tokens": 366,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 686,
+    "output_tokens_details": {
+      "thinking_tokens": 580
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "latency_seconds": 3.7,
+  "response_text": "```python\ndef decide(booking: dict) -> str:\n    start = booking[\"start_day\"]\n    end = booking[\"end_day\"]\n    day = booking[\"counted_day\"]\n    # The loan covers days start..end-1; the return day does not consume a slot.\n    if start <= day < end:\n        return \"true\"\n    return \"false\"\n```"
+}

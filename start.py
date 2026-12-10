@@ -5,7 +5,8 @@ Standard library only, offline by default.
     python3 start.py --status     environment and case-set status
     python3 start.py --pilot      run both clarification workflows, write artifacts
     python3 start.py --examples   write one valid and one rejected counterexample artifact
-    python3 start.py --run        controlled agent builds across all three conditions
+    python3 start.py --run        controlled agent builds across all three conditions (offline)
+    python3 start.py --live       controlled builds against the real coding agent (costs credit)
     python3 start.py --all        all of the above
 """
 
@@ -20,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "artifacts" / "week06"
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 
 
 def status() -> int:
@@ -84,6 +85,23 @@ def run() -> int:
     return 0 if summary["identical_budgets"] and summary["identical_public_feedback"] else 1
 
 
+def live() -> int:
+    """Controlled builds against the REAL coding agent. Costs API credit."""
+    from sip.live import live_run
+    summary = live_run(starts=1)
+    out = ROOT / "artifacts" / "week07"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "live_run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    headline = {k: summary[k] for k in (
+        "builds", "model", "identical_budgets", "identical_public_feedback",
+        "all_contexts_fresh", "all_workspaces_reset", "public_pass_by_condition",
+        "intent_match_by_condition", "scored_builds_by_condition", "failures_retained",
+        "usage", "latency_seconds")}
+    print(json.dumps(headline, indent=2))
+    print(f"artifact -> {(out / 'live_run.json').relative_to(ROOT)}")
+    return 0 if summary["identical_budgets"] and summary["identical_public_feedback"] else 1
+
+
 def pilot() -> int:
     from sip.pilot import main as pilot_main
     return pilot_main()
@@ -133,6 +151,7 @@ def main() -> int:
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--examples", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--live", action="store_true", help="real coding agent; costs API credit")
     ap.add_argument("--findings", action="store_true")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
@@ -140,8 +159,8 @@ def main() -> int:
         ap.print_help()
         return 0
     rc = 0
-    for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("run", run), ("findings", findings)):
-        if args.all or getattr(args, flag):
+    for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("run", run), ("live", live), ("findings", findings)):
+        if (args.all and flag != "live") or getattr(args, flag):
             print(f"\n=== {flag} ===")
             rc |= fn()
     return rc

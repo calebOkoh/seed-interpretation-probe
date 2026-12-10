@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T22:43:43+00:00",
+  "purpose": "week07 live coding-agent build",
+  "case_id": "DEV-01",
+  "condition": "original",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "Specification:\nA confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.\n\nWrite a Python function with this exact signature:\n\n    def decide(booking: dict) -> str\n\n`booking` has these keys: `threshold_hours`, `minutes_before_start`.\nReturn one of: `free`, `fee`.\n\nRules:\n- Use only the standard library.\n- Define `decide` at module level. No other output.\n",
+  "status": "ok",
+  "request_id": "req_011ChtrVpevNLyRTNc4YDNLy",
+  "usage": {
+    "input_tokens": 237,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 254,
+    "output_tokens_details": {
+      "thinking_tokens": 171
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "latency_seconds": 1.595,
+  "response_text": "```python\ndef decide(booking: dict) -> str:\n    threshold_minutes = booking[\"threshold_hours\"] * 60\n    if booking[\"minutes_before_start\"] >= threshold_minutes:\n        return \"free\"\n    return \"fee\"\n```"
+}

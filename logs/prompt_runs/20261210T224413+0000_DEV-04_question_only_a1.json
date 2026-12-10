@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T22:44:13+00:00",
+  "purpose": "week07 live coding-agent build",
+  "case_id": "DEV-04",
+  "condition": "question_only",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "prompt": "Specification:\nUp to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.\n\nClarifications confirmed by the intent owner:\n- The return day does not consume a slot; occupancy ends before the final day.\n\nWrite a Python function with this exact signature:\n\n    def decide(booking: dict) -> str\n\n`booking` has these keys: `start_day`, `end_day`, `counted_day`.\nReturn one of: `true`, `false`.\n\nRules:\n- Use only the standard library.\n- Define `decide` at module level. No other output.\n",
+  "status": "ok",
+  "request_id": "req_011ChtrY1fWcGu1W34doPni4",
+  "usage": {
+    "input_tokens": 270,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 985,
+    "output_tokens_details": {
+      "thinking_tokens": 807
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "latency_seconds": 4.765,
+  "response_text": "```python\ndef decide(booking: dict) -> str:\n    start = int(booking[\"start_day\"])\n    end = int(booking[\"end_day\"])\n    occupied = int(booking[\"counted_day\"])\n\n    # The return day does not consume a slot, so covered days are [start, end).\n    covered_days = range(start, end)\n    if len(covered_days) == 0:\n        return \"false\"\n\n    # Every covered day must have no more than two laptops already checked out.\n    for _ in covered_days:\n        if occupied > 2:\n            return \"false\"\n\n    return \"true\"\n```"
+}
