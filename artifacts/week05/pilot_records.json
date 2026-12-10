@@ -1,0 +1,638 @@
+{
+  "summary": {
+    "generated_at": "2026-12-10T22:30:27+00:00",
+    "simulated_owner": true,
+    "question_limit": 3,
+    "cases": [
+      "DEV-01",
+      "DEV-02",
+      "DEV-03",
+      "DEV-04"
+    ],
+    "by_condition": {
+      "question_only": {
+        "added_facts": 3,
+        "interactions": 4,
+        "unanswered": 1,
+        "counterexamples_attached": 0
+      },
+      "counterexample": {
+        "added_facts": 3,
+        "interactions": 4,
+        "unanswered": 1,
+        "counterexamples_attached": 4
+      }
+    },
+    "added_facts_identical_across_workflows": true,
+    "unequal_assistance": [],
+    "unanswered_questions": 2,
+    "exports_containing_only_confirmed_decisions": true,
+    "inspection_failures": []
+  },
+  "records": [
+    {
+      "case_id": "DEV-01",
+      "condition": "question_only",
+      "decision_log": {
+        "condition": "question_only",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-01",
+            "ambiguity_id": "A1",
+            "text": "In DEV-01 the wording \"at least 24 hours before\" can be read two ways. (a) The 24-hour threshold is closed: a cancellation submitted exactly 24 hours and 0 minutes before the reservation start meets 'at least 24 hours' and is free of charge. (b) The 24-hour threshold is open: 'at least' is read as requiring strictly more than 24 full hours of notice, so a cancellation submitted at exactly 24 hours before the start already falls short and is subject to the late-cancellation fee. Which behavior do you intend?",
+            "counterexample": null
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-01",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "a",
+            "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge.",
+            "asked_with_counterexample": false,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-01",
+        "case_version": "1.0",
+        "condition": "question_only",
+        "original_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.",
+        "revised_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.\n\nClarifications confirmed by the intent owner:\n- A cancellation submitted at exactly 24 hours before the start is free of charge.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-08T10:00 (48 hours before start).",
+            "expected": "Cancellation accepted free of charge.",
+            "derives_from": [
+              "F1"
+            ]
+          },
+          {
+            "id": "E2",
+            "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-10T09:00 (1 hour before start).",
+            "expected": "Cancellation accepted but the late-cancellation fee applies.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-01",
+        "condition": "question_only",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "question_only",
+      "decision_log": {
+        "condition": "question_only",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-02",
+            "ambiguity_id": "A1",
+            "text": "In DEV-02 the wording \"no more than three reservations overlap at the same time\" can be read two ways. (a) The count of 'three reservations' includes the new request being evaluated, so the pool holds three units of capacity total; a new request is accepted only if fewer than three reservations already overlap at that time. (b) The count of 'three reservations' refers only to other, already-accepted reservations the new request would overlap; up to three others may already overlap and the new request is still accepted, allowing four reservations to hold the same instant simultaneously. Which behavior do you intend?",
+            "counterexample": null
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-02",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "a",
+            "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+            "asked_with_counterexample": false,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-02",
+        "case_version": "1.0",
+        "condition": "question_only",
+        "original_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.",
+        "revised_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.\n\nClarifications confirmed by the intent owner:\n- The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "No existing reservations overlap 2026-04-01T09:00. A new request for 2026-04-01T09:00-10:00 is submitted.",
+            "expected": "Request accepted.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-02",
+        "condition": "question_only",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "question_only",
+      "decision_log": {
+        "condition": "question_only",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-03",
+            "ambiguity_id": "A1",
+            "text": "In DEV-03 the wording \"no more than 30 days before the date of use\" can be read two ways. (a) Calendar-day reading: the window opens at the start (00:00) of the calendar date that is exactly 30 days before the use date, regardless of the time of day the use begins or the request is submitted. (b) Rolling-duration reading: the window opens exactly 720 hours (30 x 24 hours) before the use's exact scheduled start timestamp, so a request submitted on the correct calendar date can still be too early if it falls before that precise hour. Which behavior do you intend?",
+            "counterexample": null
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-03",
+            "ambiguity_id": "A1",
+            "status": "abstained",
+            "chosen": null,
+            "statement": "",
+            "asked_with_counterexample": false,
+            "source": "owner",
+            "resolved": false
+          }
+        ],
+        "confirmed_count": 0,
+        "unanswered_count": 1
+      },
+      "export": {
+        "case_id": "DEV-03",
+        "case_version": "1.0",
+        "condition": "question_only",
+        "original_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+        "revised_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+        "clarifications": [],
+        "unresolved": [
+          {
+            "ambiguity_id": "A1",
+            "excerpt": "no more than 30 days before the date of use",
+            "reason": "abstained"
+          }
+        ],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "Use date/time = 2026-06-15T14:00. Request submitted 2026-05-15T09:00 (31 days before the use date).",
+            "expected": "Request rejected: outside the booking window.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-03",
+        "condition": "question_only",
+        "clarifications": 0,
+        "unresolved": 1,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 0
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "question_only",
+      "decision_log": {
+        "condition": "question_only",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-04",
+            "ambiguity_id": "A1",
+            "text": "In DEV-04 the wording \"every day the loan covers\" can be read two ways. (a) The loan's day-span is closed: the day the laptop is returned is one of the days the loan 'covers', so that day's checked-out count (including this loan) must also respect the two-laptop limit. (b) The loan's day-span is half-open: the return day is not covered by the loan, since the laptop is handed back before the day's capacity matters, so capacity need not be checked for the return day. Which behavior do you intend?",
+            "counterexample": null
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-04",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "b",
+            "statement": "The return day does not consume a slot; occupancy ends before the final day.",
+            "asked_with_counterexample": false,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-04",
+        "case_version": "1.0",
+        "condition": "question_only",
+        "original_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.",
+        "revised_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.\n\nClarifications confirmed by the intent owner:\n- The return day does not consume a slot; occupancy ends before the final day.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "The return day does not consume a slot; occupancy ends before the final day.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "No laptops checked out Thursday. A one-day loan request for Thursday is submitted.",
+            "expected": "Request accepted.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-04",
+        "condition": "question_only",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    },
+    {
+      "case_id": "DEV-01",
+      "condition": "counterexample",
+      "decision_log": {
+        "condition": "counterexample",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-01",
+            "ambiguity_id": "A1",
+            "text": "In DEV-01 the wording \"at least 24 hours before\" can be read two ways. (a) The 24-hour threshold is closed: a cancellation submitted exactly 24 hours and 0 minutes before the reservation start meets 'at least 24 hours' and is free of charge. (b) The 24-hour threshold is open: 'at least' is read as requiring strictly more than 24 full hours of notice, so a cancellation submitted at exactly 24 hours before the start already falls short and is subject to the late-cancellation fee. Which behavior do you intend?",
+            "counterexample": {
+              "case_id": "DEV-01",
+              "ambiguity_id": "A1",
+              "excerpt": "at least 24 hours before",
+              "input": "submitted 1440 minutes before start; threshold 24h",
+              "result_a": "free",
+              "result_b": "fee",
+              "distinguishing": true,
+              "trace": [
+                "seed excerpt: 'at least 24 hours before'",
+                "interpretation a: The 24-hour threshold is closed: a cancellation submitted exactly 24 hours and 0 minutes before the reservation start meets 'at least 24 hours' and is free of charge.",
+                "interpretation b: The 24-hour threshold is open: 'at least' is read as requiring strictly more than 24 full hours of notice, so a cancellation submitted at exactly 24 hours before the start already falls short and is subject to the late-cancellation fee.",
+                "rule notice_threshold(boundary_inclusive=True) vs notice_threshold(boundary_inclusive=False)",
+                "differs on: submitted 1440 minutes before start; threshold 24h -> a='free', b='fee'"
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-01",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "a",
+            "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge.",
+            "asked_with_counterexample": true,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-01",
+        "case_version": "1.0",
+        "condition": "counterexample",
+        "original_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.",
+        "revised_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.\n\nClarifications confirmed by the intent owner:\n- A cancellation submitted at exactly 24 hours before the start is free of charge.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-08T10:00 (48 hours before start).",
+            "expected": "Cancellation accepted free of charge.",
+            "derives_from": [
+              "F1"
+            ]
+          },
+          {
+            "id": "E2",
+            "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-10T09:00 (1 hour before start).",
+            "expected": "Cancellation accepted but the late-cancellation fee applies.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-01",
+        "condition": "counterexample",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    },
+    {
+      "case_id": "DEV-02",
+      "condition": "counterexample",
+      "decision_log": {
+        "condition": "counterexample",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-02",
+            "ambiguity_id": "A1",
+            "text": "In DEV-02 the wording \"no more than three reservations overlap at the same time\" can be read two ways. (a) The count of 'three reservations' includes the new request being evaluated, so the pool holds three units of capacity total; a new request is accepted only if fewer than three reservations already overlap at that time. (b) The count of 'three reservations' refers only to other, already-accepted reservations the new request would overlap; up to three others may already overlap and the new request is still accepted, allowing four reservations to hold the same instant simultaneously. Which behavior do you intend?",
+            "counterexample": {
+              "case_id": "DEV-02",
+              "ambiguity_id": "A1",
+              "excerpt": "no more than three reservations overlap at the same time",
+              "input": "3 existing overlapping booking(s), stated limit 3",
+              "result_a": "reject",
+              "result_b": "accept",
+              "distinguishing": true,
+              "trace": [
+                "seed excerpt: 'no more than three reservations overlap at the same time'",
+                "interpretation a: The count of 'three reservations' includes the new request being evaluated, so the pool holds three units of capacity total; a new request is accepted only if fewer than three reservations already overlap at that time.",
+                "interpretation b: The count of 'three reservations' refers only to other, already-accepted reservations the new request would overlap; up to three others may already overlap and the new request is still accepted, allowing four reservations to hold the same instant simultaneously.",
+                "rule capacity_admits(new_request_counts=True) vs capacity_admits(new_request_counts=False)",
+                "differs on: 3 existing overlapping booking(s), stated limit 3 -> a='reject', b='accept'"
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-02",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "a",
+            "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+            "asked_with_counterexample": true,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-02",
+        "case_version": "1.0",
+        "condition": "counterexample",
+        "original_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.",
+        "revised_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.\n\nClarifications confirmed by the intent owner:\n- The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "No existing reservations overlap 2026-04-01T09:00. A new request for 2026-04-01T09:00-10:00 is submitted.",
+            "expected": "Request accepted.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-02",
+        "condition": "counterexample",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    },
+    {
+      "case_id": "DEV-03",
+      "condition": "counterexample",
+      "decision_log": {
+        "condition": "counterexample",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-03",
+            "ambiguity_id": "A1",
+            "text": "In DEV-03 the wording \"no more than 30 days before the date of use\" can be read two ways. (a) Calendar-day reading: the window opens at the start (00:00) of the calendar date that is exactly 30 days before the use date, regardless of the time of day the use begins or the request is submitted. (b) Rolling-duration reading: the window opens exactly 720 hours (30 x 24 hours) before the use's exact scheduled start timestamp, so a request submitted on the correct calendar date can still be too early if it falls before that precise hour. Which behavior do you intend?",
+            "counterexample": {
+              "case_id": "DEV-03",
+              "ambiguity_id": "A1",
+              "excerpt": "no more than 30 days before the date of use",
+              "input": "submitted 2026-03-11T09:00:00 for use 2026-04-10T14:00:00; window 30 days",
+              "result_a": "accept",
+              "result_b": "reject",
+              "distinguishing": true,
+              "trace": [
+                "seed excerpt: 'no more than 30 days before the date of use'",
+                "interpretation a: Calendar-day reading: the window opens at the start (00:00) of the calendar date that is exactly 30 days before the use date, regardless of the time of day the use begins or the request is submitted.",
+                "interpretation b: Rolling-duration reading: the window opens exactly 720 hours (30 x 24 hours) before the use's exact scheduled start timestamp, so a request submitted on the correct calendar date can still be too early if it falls before that precise hour.",
+                "rule advance_window(calendar_days=True) vs advance_window(calendar_days=False)",
+                "differs on: submitted 2026-03-11T09:00:00 for use 2026-04-10T14:00:00; window 30 days -> a='accept', b='reject'"
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-03",
+            "ambiguity_id": "A1",
+            "status": "abstained",
+            "chosen": null,
+            "statement": "",
+            "asked_with_counterexample": true,
+            "source": "owner",
+            "resolved": false
+          }
+        ],
+        "confirmed_count": 0,
+        "unanswered_count": 1
+      },
+      "export": {
+        "case_id": "DEV-03",
+        "case_version": "1.0",
+        "condition": "counterexample",
+        "original_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+        "revised_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+        "clarifications": [],
+        "unresolved": [
+          {
+            "ambiguity_id": "A1",
+            "excerpt": "no more than 30 days before the date of use",
+            "reason": "abstained"
+          }
+        ],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "Use date/time = 2026-06-15T14:00. Request submitted 2026-05-15T09:00 (31 days before the use date).",
+            "expected": "Request rejected: outside the booking window.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-03",
+        "condition": "counterexample",
+        "clarifications": 0,
+        "unresolved": 1,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 0
+    },
+    {
+      "case_id": "DEV-04",
+      "condition": "counterexample",
+      "decision_log": {
+        "condition": "counterexample",
+        "interactions": 1,
+        "questions": [
+          {
+            "case_id": "DEV-04",
+            "ambiguity_id": "A1",
+            "text": "In DEV-04 the wording \"every day the loan covers\" can be read two ways. (a) The loan's day-span is closed: the day the laptop is returned is one of the days the loan 'covers', so that day's checked-out count (including this loan) must also respect the two-laptop limit. (b) The loan's day-span is half-open: the return day is not covered by the loan, since the laptop is handed back before the day's capacity matters, so capacity need not be checked for the return day. Which behavior do you intend?",
+            "counterexample": {
+              "case_id": "DEV-04",
+              "ambiguity_id": "A1",
+              "excerpt": "every day the loan covers",
+              "input": "booking spans day 1 to day 3; counting occupancy on day 3",
+              "result_a": true,
+              "result_b": false,
+              "distinguishing": true,
+              "trace": [
+                "seed excerpt: 'every day the loan covers'",
+                "interpretation a: The loan's day-span is closed: the day the laptop is returned is one of the days the loan 'covers', so that day's checked-out count (including this loan) must also respect the two-laptop limit.",
+                "interpretation b: The loan's day-span is half-open: the return day is not covered by the loan, since the laptop is handed back before the day's capacity matters, so capacity need not be checked for the return day.",
+                "rule day_occupied(end_day_counts=True) vs day_occupied(end_day_counts=False)",
+                "differs on: booking spans day 1 to day 3; counting occupancy on day 3 -> a=True, b=False"
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "case_id": "DEV-04",
+            "ambiguity_id": "A1",
+            "status": "confirmed",
+            "chosen": "b",
+            "statement": "The return day does not consume a slot; occupancy ends before the final day.",
+            "asked_with_counterexample": true,
+            "source": "owner",
+            "resolved": true
+          }
+        ],
+        "confirmed_count": 1,
+        "unanswered_count": 0
+      },
+      "export": {
+        "case_id": "DEV-04",
+        "case_version": "1.0",
+        "condition": "counterexample",
+        "original_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.",
+        "revised_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.\n\nClarifications confirmed by the intent owner:\n- The return day does not consume a slot; occupancy ends before the final day.",
+        "clarifications": [
+          {
+            "ambiguity_id": "A1",
+            "statement": "The return day does not consume a slot; occupancy ends before the final day.",
+            "source": "owner"
+          }
+        ],
+        "unresolved": [],
+        "public_acceptance_examples": [
+          {
+            "id": "E1",
+            "input": "No laptops checked out Thursday. A one-day loan request for Thursday is submitted.",
+            "expected": "Request accepted.",
+            "derives_from": [
+              "F1"
+            ]
+          }
+        ],
+        "interactions_used": 1
+      },
+      "inspection": {
+        "case_id": "DEV-04",
+        "condition": "counterexample",
+        "clarifications": 1,
+        "unresolved": 0,
+        "only_confirmed_decisions": true,
+        "findings": []
+      },
+      "rejected_counterexamples": [],
+      "added_facts": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "DEV-04",
+  "case_version": "1.0",
+  "condition": "counterexample",
+  "original_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.",
+  "revised_seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.\n\nClarifications confirmed by the intent owner:\n- The return day does not consume a slot; occupancy ends before the final day.",
+  "clarifications": [
+    {
+      "ambiguity_id": "A1",
+      "statement": "The return day does not consume a slot; occupancy ends before the final day.",
+      "source": "owner"
+    }
+  ],
+  "unresolved": [],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "No laptops checked out Thursday. A one-day loan request for Thursday is submitted.",
+      "expected": "Request accepted.",
+      "derives_from": [
+        "F1"
+      ]
+    }
+  ],
+  "interactions_used": 1,
+  "simulated_owner": true
+}

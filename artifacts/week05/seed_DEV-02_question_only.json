@@ -1,0 +1,27 @@
+{
+  "case_id": "DEV-02",
+  "case_version": "1.0",
+  "condition": "question_only",
+  "original_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.",
+  "revised_seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.\n\nClarifications confirmed by the intent owner:\n- The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+  "clarifications": [
+    {
+      "ambiguity_id": "A1",
+      "statement": "The stated limit of three counts the new request, so a fourth overlapping request is rejected.",
+      "source": "owner"
+    }
+  ],
+  "unresolved": [],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "No existing reservations overlap 2026-04-01T09:00. A new request for 2026-04-01T09:00-10:00 is submitted.",
+      "expected": "Request accepted.",
+      "derives_from": [
+        "F1"
+      ]
+    }
+  ],
+  "interactions_used": 1,
+  "simulated_owner": true
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "DEV-03",
+  "case_version": "1.0",
+  "condition": "counterexample",
+  "original_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+  "revised_seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+  "clarifications": [],
+  "unresolved": [
+    {
+      "ambiguity_id": "A1",
+      "excerpt": "no more than 30 days before the date of use",
+      "reason": "abstained"
+    }
+  ],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "Use date/time = 2026-06-15T14:00. Request submitted 2026-05-15T09:00 (31 days before the use date).",
+      "expected": "Request rejected: outside the booking window.",
+      "derives_from": [
+        "F1"
+      ]
+    }
+  ],
+  "interactions_used": 1,
+  "simulated_owner": true
+}

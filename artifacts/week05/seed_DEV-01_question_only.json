@@ -1,0 +1,35 @@
+{
+  "case_id": "DEV-01",
+  "case_version": "1.0",
+  "condition": "question_only",
+  "original_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.",
+  "revised_seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.\n\nClarifications confirmed by the intent owner:\n- A cancellation submitted at exactly 24 hours before the start is free of charge.",
+  "clarifications": [
+    {
+      "ambiguity_id": "A1",
+      "statement": "A cancellation submitted at exactly 24 hours before the start is free of charge.",
+      "source": "owner"
+    }
+  ],
+  "unresolved": [],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-08T10:00 (48 hours before start).",
+      "expected": "Cancellation accepted free of charge.",
+      "derives_from": [
+        "F1"
+      ]
+    },
+    {
+      "id": "E2",
+      "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-10T09:00 (1 hour before start).",
+      "expected": "Cancellation accepted but the late-cancellation fee applies.",
+      "derives_from": [
+        "F1"
+      ]
+    }
+  ],
+  "interactions_used": 1,
+  "simulated_owner": true
+}
