@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-10T22:01:14+00:00",
+  "purpose": "week02 small timing check for 48-build feasibility",
+  "model": "claude-haiku-5-5",
+  "max_tokens": 600,
+  "trials_requested": 3,
+  "prompt_chars": 721,
+  "mode": "live",
+  "trials": [
+    {
+      "status": "ok",
+      "seconds": 3.468,
+      "request_id": "req_011ChtoFtDjv2egPfmep4s19",
+      "input_tokens": 230,
+      "output_tokens": 600
+    },
+    {
+      "status": "ok",
+      "seconds": 3.481,
+      "request_id": "req_011ChtoG8wmJdzHg8dwDsWSG",
+      "input_tokens": 230,
+      "output_tokens": 600
+    },
+    {
+      "status": "ok",
+      "seconds": 3.291,
+      "request_id": "req_011ChtoGPqxeRLuTYzR2vLUo",
+      "input_tokens": 230,
+      "output_tokens": 600
+    }
+  ],
+  "ok_count": 3,
+  "failed_count": 0,
+  "median_seconds": 3.468,
+  "median_input_tokens": 230,
+  "median_output_tokens": 600,
+  "extrapolation": {
+    "calls_per_build_assumed": {
+      "original": 1,
+      "question_only": 3,
+      "counterexample": 4
+    },
+    "builds_per_condition": 16,
+    "total_builds": 48,
+    "total_model_calls": 128,
+    "median_seconds_per_call": 3.468,
+    "estimated_serial_minutes": 7.4,
+    "estimated_input_tokens": 29440,
+    "estimated_output_tokens": 76800
+  },
+  "status": "ok"
+}
