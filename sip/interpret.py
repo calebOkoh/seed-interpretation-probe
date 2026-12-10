@@ -73,6 +73,27 @@ def resolve_dimension(case: dict, ambiguity: dict) -> str:
     return DIMENSION_ALIASES[dimension]
 
 
+#: Textual cues that pin a reading to a knob value. A reading that reads the boundary as
+#: inclusive binds the knob True; one that reads it as exclusive binds it False. When no cue
+#: is present the positional default (a=True, b=False) applies.
+INCLUSIVE_CUES = ("closed", "or more", "at least", "inclusive", "still counts", "counts toward",
+                  "includes", "is occupied")
+EXCLUSIVE_CUES = ("strictly more", "more than", "falls short", "exclusive", "does not count",
+                  "open:", "excludes", "ends before")
+
+
+def infer_knob(reading: str) -> bool | None:
+    """Read a knob value out of a plain-English reading, or None when it is not stated."""
+    text = reading.lower()
+    exclusive = any(cue in text for cue in EXCLUSIVE_CUES)
+    inclusive = any(cue in text for cue in INCLUSIVE_CUES)
+    if exclusive and not inclusive:
+        return False
+    if inclusive and not exclusive:
+        return True
+    return None
+
+
 def interpretations_for(case: dict, ambiguity: dict) -> tuple[Interpretation, Interpretation]:
     """Build the two executable readings of one ambiguity."""
     dimension = resolve_dimension(case, ambiguity)
@@ -88,11 +109,21 @@ def interpretations_for(case: dict, ambiguity: dict) -> tuple[Interpretation, In
         excerpt=excerpt,
         supported=supported,
     )
+    reading_a = ambiguity.get("interpretation_a", "")
+    reading_b = ambiguity.get("interpretation_b", "")
+    knob_a = infer_knob(reading_a)
+    knob_b = infer_knob(reading_b)
+    # Two readings that infer the same binding are genuinely the same rule in different
+    # words; the pair is kept so the generator can reject it as nondistinguishing.
+    if knob_a is None and knob_b is None:
+        knob_a, knob_b = True, False
+    elif knob_a is None:
+        knob_a = not knob_b
+    elif knob_b is None:
+        knob_b = not knob_a
     return (
-        Interpretation(label="a", knob_value=True,
-                       reading=ambiguity.get("interpretation_a", ""), **common),
-        Interpretation(label="b", knob_value=False,
-                       reading=ambiguity.get("interpretation_b", ""), **common),
+        Interpretation(label="a", knob_value=knob_a, reading=reading_a, **common),
+        Interpretation(label="b", knob_value=knob_b, reading=reading_b, **common),
     )
 
 

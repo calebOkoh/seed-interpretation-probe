@@ -124,3 +124,23 @@ class TestExcerptSupport(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestKnobInference(unittest.TestCase):
+    """Week 6: readings that say the same thing must bind the same knob."""
+
+    def test_inclusive_and_exclusive_cues(self):
+        from sip.interpret import infer_knob
+        self.assertTrue(infer_knob("The threshold is closed: exactly 24 hours still counts."))
+        self.assertFalse(infer_knob("The threshold is open: strictly more than 24 hours."))
+        self.assertIsNone(infer_knob("The intended behavior is whatever the owner decides."))
+
+    def test_equivalent_readings_are_rejected_as_identical(self):
+        from sip.counterexample import IDENTICAL_INTERPRETATIONS, Rejection, generate
+        from sip.interpret import interpret_case, load_case
+        from pathlib import Path
+        case = load_case(Path("cases/development/REJECT-01.json"))
+        a, b = interpret_case(case)[0]
+        result = generate(a, b)
+        self.assertIsInstance(result, Rejection)
+        self.assertEqual(result.reason, IDENTICAL_INTERPRETATIONS)

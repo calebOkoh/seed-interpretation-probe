@@ -1,0 +1,21 @@
+{
+  "id": "REJECT-01",
+  "version": "1.0",
+  "split": "development",
+  "title": "Fixture: nondistinguishing alternatives",
+  "seed": "A booking may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "interval",
+      "excerpt": "at least 24 hours before",
+      "interpretation_a": "Cancellations made a day or more ahead are free.",
+      "interpretation_b": "Cancellations made twenty-four hours or more ahead are free.",
+      "separating_input": "None: the two readings are the same rule in different words."
+    }
+  ],
+  "intended_behavior": [],
+  "public_acceptance_examples": [],
+  "fixture": true,
+  "purpose": "Exercises the rejection path: both readings bind the same rule knob, so no distinguishing input exists."
+}
