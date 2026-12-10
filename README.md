@@ -21,6 +21,8 @@ python3 env_check.py --json   # same checks as JSON
 ## How to run
 
 ```
+python3 start.py --view       seed, question, counterexample and build results per case
+python3 start.py --view DEV-01   the same, for one case
 python3 start.py --status     environment, case set, split and leakage checks
 python3 start.py --examples   one valid and one rejected counterexample
 python3 start.py --pilot      both clarification workflows, exports revised seeds

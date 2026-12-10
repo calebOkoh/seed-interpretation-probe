@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "artifacts" / "week06"
-VERSION = "0.7.1"
+VERSION = "0.8.0"
 
 
 def status() -> int:
@@ -34,6 +34,13 @@ def status() -> int:
     print(f"final public cases: {len(pub)}")
     print(f"protected set     : sealed, not read by this tool")
     return subprocess.run([sys.executable, "tools/cases_manifest.py"], cwd=ROOT).returncode
+
+
+def view(selection: str = "all") -> int:
+    """Seed, question, counterexample, decision and build results, per case."""
+    from sip.view import render
+    print(render(selection))
+    return 0
 
 
 def examples() -> int:
@@ -148,6 +155,8 @@ def findings() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--view", nargs="?", const="all", default=None, metavar="CASE",
+                    help="seed, question, counterexample and build results (e.g. --view DEV-01)")
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--examples", action="store_true")
     ap.add_argument("--run", action="store_true")
@@ -155,10 +164,16 @@ def main() -> int:
     ap.add_argument("--findings", action="store_true")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
-    if not any(vars(args).values()):
+    if args.view is not None and not (args.all or args.status or args.examples
+                                      or args.pilot or args.run or args.live or args.findings):
+        return view(args.view)
+    if not any(v for k, v in vars(args).items() if k != "view"):
         ap.print_help()
         return 0
     rc = 0
+    if args.all or args.view is not None:
+        print("\n=== view ===")
+        rc |= view(args.view or "all")
     for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("run", run), ("live", live), ("findings", findings)):
         if (args.all and flag != "live") or getattr(args, flag):
             print(f"\n=== {flag} ===")
