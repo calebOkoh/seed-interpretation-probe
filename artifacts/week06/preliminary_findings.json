@@ -1,0 +1,37 @@
+{
+  "status": "PRELIMINARY \u2014 pilot results on 4 development cases with simulated owner answers. Not final results.",
+  "generated_at": "2026-12-10T22:33:26+00:00",
+  "tool_version": "0.6.0",
+  "clarification_findings": {
+    "by_condition": {
+      "question_only": {
+        "added_facts": 3,
+        "interactions": 4,
+        "unanswered": 1,
+        "counterexamples_attached": 0
+      },
+      "counterexample": {
+        "added_facts": 3,
+        "interactions": 4,
+        "unanswered": 1,
+        "counterexamples_attached": 4
+      }
+    },
+    "added_facts_identical_across_workflows": true,
+    "unanswered_questions": 2,
+    "unequal_assistance": [],
+    "exports_contain_only_confirmed_decisions": true
+  },
+  "cost_findings": {
+    "clarification_stage_model_calls": 0,
+    "note": "The clarification stage runs offline: interpretations execute deterministic rules, so the pilot consumed no API credit.",
+    "measured_median_latency_seconds": 3.468,
+    "projected_48_build_calls": 128,
+    "projected_48_build_serial_minutes": 7.4
+  },
+  "not_yet_measured": [
+    "behavioral success on the eight final specifications (Week 9)",
+    "coding-agent build time and cost (Week 7 runner)",
+    "real owner decisions; all pilot answers are simulated"
+  ]
+}

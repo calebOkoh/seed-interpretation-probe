@@ -1,0 +1,130 @@
+"""Seed Interpretation Probe — single entry point.
+
+Standard library only, offline by default.
+
+    python3 start.py --status     environment and case-set status
+    python3 start.py --pilot      run both clarification workflows, write artifacts
+    python3 start.py --examples   write one valid and one rejected counterexample artifact
+    python3 start.py --all        all of the above
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "artifacts" / "week06"
+VERSION = "0.6.0"
+
+
+def status() -> int:
+    from sip.interpret import development_cases
+    dev = development_cases()
+    pub = sorted((ROOT / "cases" / "final" / "public").glob("FINAL-*.json"))
+    print(f"seed-interpretation-probe {VERSION}")
+    print(f"python            : {sys.version.split()[0]}")
+    print(f"development cases : {len(dev)} ({', '.join(c['id'] for c in dev)})")
+    print(f"final public cases: {len(pub)}")
+    print(f"protected set     : sealed, not read by this tool")
+    return subprocess.run([sys.executable, "tools/cases_manifest.py"], cwd=ROOT).returncode
+
+
+def examples() -> int:
+    """One valid counterexample and one rejected example, as committed artifacts."""
+    from sip.counterexample import Counterexample, generate
+    from sip.interpret import interpret_case, load_case
+
+    valid_case = load_case(ROOT / "cases" / "development" / "DEV-01.json")
+    reject_case = load_case(ROOT / "cases" / "development" / "REJECT-01.json")
+
+    a, b = interpret_case(valid_case)[0]
+    valid = generate(a, b)
+    ra, rb = interpret_case(reject_case)[0]
+    rejected = generate(ra, rb)
+
+    assert isinstance(valid, Counterexample), "DEV-01 must yield a valid counterexample"
+    assert not isinstance(rejected, Counterexample), "REJECT-01 must be rejected"
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "tool_version": VERSION,
+        "valid_example": valid.to_dict(),
+        "rejected_example": rejected.to_dict(),
+    }
+    (OUT / "examples.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"valid    : {valid.case_id} {valid.input_description} -> a={valid.result_a} b={valid.result_b}")
+    print(f"rejected : {rejected.case_id} reason={rejected.reason}")
+    print(f"artifact -> {(OUT / 'examples.json').relative_to(ROOT)}")
+    return 0
+
+
+def pilot() -> int:
+    from sip.pilot import main as pilot_main
+    return pilot_main()
+
+
+def findings() -> int:
+    """Preliminary cost and clarification findings. Pilot results, not final results."""
+    pilot_path = ROOT / "artifacts" / "week05" / "pilot_records.json"
+    timing = sorted((ROOT / "logs" / "timing").glob("*_timing.json"))
+    data = json.loads(pilot_path.read_text(encoding="utf-8"))["summary"]
+    t = json.loads(timing[-1].read_text(encoding="utf-8")) if timing else {}
+    report = {
+        "status": "PRELIMINARY — pilot results on 4 development cases with simulated owner "
+                  "answers. Not final results.",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "tool_version": VERSION,
+        "clarification_findings": {
+            "by_condition": data["by_condition"],
+            "added_facts_identical_across_workflows": data["added_facts_identical_across_workflows"],
+            "unanswered_questions": data["unanswered_questions"],
+            "unequal_assistance": data["unequal_assistance"],
+            "exports_contain_only_confirmed_decisions": data["exports_containing_only_confirmed_decisions"],
+        },
+        "cost_findings": {
+            "clarification_stage_model_calls": 0,
+            "note": "The clarification stage runs offline: interpretations execute "
+                    "deterministic rules, so the pilot consumed no API credit.",
+            "measured_median_latency_seconds": t.get("median_seconds"),
+            "projected_48_build_calls": t.get("extrapolation", {}).get("total_model_calls"),
+            "projected_48_build_serial_minutes": t.get("extrapolation", {}).get("estimated_serial_minutes"),
+        },
+        "not_yet_measured": [
+            "behavioral success on the eight final specifications (Week 9)",
+            "coding-agent build time and cost (Week 7 runner)",
+            "real owner decisions; all pilot answers are simulated",
+        ],
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "preliminary_findings.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--examples", action="store_true")
+    ap.add_argument("--findings", action="store_true")
+    ap.add_argument("--all", action="store_true")
+    args = ap.parse_args()
+    if not any(vars(args).values()):
+        ap.print_help()
+        return 0
+    rc = 0
+    for flag, fn in (("status", status), ("examples", examples), ("pilot", pilot), ("findings", findings)):
+        if args.all or getattr(args, flag):
+            print(f"\n=== {flag} ===")
+            rc |= fn()
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
