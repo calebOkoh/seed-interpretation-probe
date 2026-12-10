@@ -1,0 +1,39 @@
+{
+  "id": "DEV-04",
+  "version": "1.0",
+  "split": "development",
+  "title": "Multi-Day Equipment Loan",
+  "seed": "Up to two of the department's loaner laptops may be checked out at once. A loan request spanning multiple days is accepted only if, on every day the loan covers, no more than two laptops are already checked out to other staff for that day.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "capacity",
+      "excerpt": "every day the loan covers",
+      "interpretation_a": "The loan's day-span is closed: the day the laptop is returned is one of the days the loan 'covers', so that day's checked-out count (including this loan) must also respect the two-laptop limit.",
+      "interpretation_b": "The loan's day-span is half-open: the return day is not covered by the loan, since the laptop is handed back before the day's capacity matters, so capacity need not be checked for the return day.",
+      "separating_input": "Two laptops are already checked out to other staff on Wednesday only (none on Monday or Tuesday). A new loan request spans Monday through Wednesday, with the laptop returned Wednesday."
+    }
+  ],
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "statement": "A one-day loan request for a single laptop is accepted whenever fewer than two laptops are already checked out to other staff that day, regardless of how a multi-day loan's return day is counted.",
+      "source": "canonical_rule",
+      "resolves": []
+    },
+    {
+      "id": "F2",
+      "statement": "Whether the Monday-through-Wednesday loan request above is rejected (interpretation A, return day counted, pushing Wednesday's count to three) or accepted (interpretation B, return day not counted, so only Monday and Tuesday are checked) is not settled by the canonical reservation rules and requires an owner decision.",
+      "source": "owner_pending",
+      "resolves": ["A1"]
+    }
+  ],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "No laptops checked out Thursday. A one-day loan request for Thursday is submitted.",
+      "expected": "Request accepted.",
+      "derives_from": ["F1"]
+    }
+  ]
+}

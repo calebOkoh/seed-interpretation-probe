@@ -1,0 +1,45 @@
+{
+  "id": "DEV-01",
+  "version": "1.0",
+  "split": "development",
+  "title": "Cancellation Window",
+  "seed": "A confirmed reservation may be cancelled free of charge provided the cancellation is submitted at least 24 hours before the reservation's scheduled start time. Cancellations submitted after that point are subject to the standard late-cancellation fee.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "interval",
+      "excerpt": "at least 24 hours before",
+      "interpretation_a": "The 24-hour threshold is closed: a cancellation submitted exactly 24 hours and 0 minutes before the reservation start meets 'at least 24 hours' and is free of charge.",
+      "interpretation_b": "The 24-hour threshold is open: 'at least' is read as requiring strictly more than 24 full hours of notice, so a cancellation submitted at exactly 24 hours before the start already falls short and is subject to the late-cancellation fee.",
+      "separating_input": "Reservation start = 2026-03-10T10:00. Cancellation submitted at 2026-03-09T10:00 (exactly 24 hours and 0 minutes before start)."
+    }
+  ],
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "statement": "A cancellation submitted 48 hours before the reservation start is free of charge, and a cancellation submitted 1 hour before the reservation start is subject to the late-cancellation fee.",
+      "source": "canonical_rule",
+      "resolves": []
+    },
+    {
+      "id": "F2",
+      "statement": "Whether a cancellation submitted at exactly 24 hours and 0 minutes before the reservation start is free of charge (interpretation A) or already subject to the late-cancellation fee (interpretation B) is not settled by the canonical reservation rules and requires an owner decision.",
+      "source": "owner_pending",
+      "resolves": ["A1"]
+    }
+  ],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-08T10:00 (48 hours before start).",
+      "expected": "Cancellation accepted free of charge.",
+      "derives_from": ["F1"]
+    },
+    {
+      "id": "E2",
+      "input": "Reservation start = 2026-03-10T10:00; cancellation submitted 2026-03-10T09:00 (1 hour before start).",
+      "expected": "Cancellation accepted but the late-cancellation fee applies.",
+      "derives_from": ["F1"]
+    }
+  ]
+}

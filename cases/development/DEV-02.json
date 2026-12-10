@@ -1,0 +1,39 @@
+{
+  "id": "DEV-02",
+  "version": "1.0",
+  "split": "development",
+  "title": "Shared Equipment Pool",
+  "seed": "The department's three identical projectors are pooled as a single bookable resource. A reservation request for the projector pool is accepted as long as no more than three reservations overlap at the same time.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "capacity",
+      "excerpt": "no more than three reservations overlap at the same time",
+      "interpretation_a": "The count of 'three reservations' includes the new request being evaluated, so the pool holds three units of capacity total; a new request is accepted only if fewer than three reservations already overlap at that time.",
+      "interpretation_b": "The count of 'three reservations' refers only to other, already-accepted reservations the new request would overlap; up to three others may already overlap and the new request is still accepted, allowing four reservations to hold the same instant simultaneously.",
+      "separating_input": "Three reservations are already accepted and overlap at 2026-04-01T14:00 (using projectors 1, 2 and 3). A fourth new request for a reservation also overlapping 2026-04-01T14:00 is submitted."
+    }
+  ],
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "statement": "A new reservation request that overlaps no existing reservation at any instant is always accepted.",
+      "source": "canonical_rule",
+      "resolves": []
+    },
+    {
+      "id": "F2",
+      "statement": "Whether a fourth request overlapping three already-accepted reservations at the same instant is rejected (interpretation A, capacity = 3 total) or accepted (interpretation B, capacity = 3 others plus the new one) is not settled by the canonical reservation rules and requires an owner decision.",
+      "source": "owner_pending",
+      "resolves": ["A1"]
+    }
+  ],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "No existing reservations overlap 2026-04-01T09:00. A new request for 2026-04-01T09:00-10:00 is submitted.",
+      "expected": "Request accepted.",
+      "derives_from": ["F1"]
+    }
+  ]
+}

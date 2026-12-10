@@ -1,0 +1,39 @@
+{
+  "id": "DEV-03",
+  "version": "1.0",
+  "split": "development",
+  "title": "Advance Booking Window",
+  "seed": "Reservations for the conference hall may be submitted no more than 30 days before the date of use. Requests submitted earlier than that are not accepted until the window opens.",
+  "ambiguities": [
+    {
+      "id": "A1",
+      "dimension": "date",
+      "excerpt": "no more than 30 days before the date of use",
+      "interpretation_a": "Calendar-day reading: the window opens at the start (00:00) of the calendar date that is exactly 30 days before the use date, regardless of the time of day the use begins or the request is submitted.",
+      "interpretation_b": "Rolling-duration reading: the window opens exactly 720 hours (30 x 24 hours) before the use's exact scheduled start timestamp, so a request submitted on the correct calendar date can still be too early if it falls before that precise hour.",
+      "separating_input": "Use date/time = 2026-06-15T14:00. Request submitted at 2026-05-16T09:00 (the calendar date exactly 30 days before 2026-06-15, but only 29 days and 19 hours before the 14:00 start, short of a full 720-hour window)."
+    }
+  ],
+  "intended_behavior": [
+    {
+      "id": "F1",
+      "statement": "A request submitted 31 full calendar days before the use date is rejected as too early, because the window has not opened under either reading.",
+      "source": "canonical_rule",
+      "resolves": []
+    },
+    {
+      "id": "F2",
+      "statement": "Whether a request submitted at 09:00 on the calendar date exactly 30 days before a 14:00 use time is accepted (interpretation A, calendar-day window) or rejected as premature (interpretation B, 720-hour rolling window) is not settled by the canonical reservation rules and requires an owner decision.",
+      "source": "owner_pending",
+      "resolves": ["A1"]
+    }
+  ],
+  "public_acceptance_examples": [
+    {
+      "id": "E1",
+      "input": "Use date/time = 2026-06-15T14:00. Request submitted 2026-05-15T09:00 (31 days before the use date).",
+      "expected": "Request rejected: outside the booking window.",
+      "derives_from": ["F1"]
+    }
+  ]
+}
