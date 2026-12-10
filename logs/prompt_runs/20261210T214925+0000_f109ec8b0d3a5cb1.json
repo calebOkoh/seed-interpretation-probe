@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-10T21:49:25+00:00",
+  "purpose": "week01 disposable model request",
+  "model": "claude-sonnet-4-5",
+  "max_tokens": 64,
+  "prompt": "Reply with exactly one short sentence confirming you received this message. This is a disposable environment check for a research repository.",
+  "digest": "f109ec8b0d3a5cb1",
+  "key_present": true,
+  "key_source": ".env:claude_api",
+  "mode": "dry-run",
+  "status": "dry-run",
+  "note": "No network call made. Re-run with --live to verify reachability."
+}
