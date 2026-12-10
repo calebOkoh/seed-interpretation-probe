@@ -18,19 +18,33 @@ python3 env_check.py          # human-readable table, exit 0 if all checks pass
 python3 env_check.py --json   # same checks as JSON
 ```
 
-## Tests
+## How to run
 
 ```
+python3 start.py --status     environment, case set, split and leakage checks
+python3 start.py --examples   one valid and one rejected counterexample
+python3 start.py --pilot      both clarification workflows, exports revised seeds
+python3 start.py --run        controlled builds, offline stand-in agent (free)
+python3 start.py --findings   preliminary cost and clarification findings
+python3 start.py --all        everything above
+python3 start.py --live       controlled builds against the real agent (costs API credit)
+
+python3 -m unittest discover -s tests -t .
 ```
 
-## Repo layout (Week 1)
+`--live` is the only command that spends money; it is excluded from `--all`.
+
+## Repo layout
 
 ```
-README.md              this file
-env_check.py            environment checklist script
-docs/                   design notes and write-ups
-examples/               small runnable examples
-Notes/                  working notes
-logs/prompt_runs/       recorded prompt/response runs
-supporting documents/   course-provided handbook and project plan
+start.py                single entry point
+env_check.py            environment checklist
+sip/                    rules, interpretation, counterexamples, decisions, export, runner, agent
+cases/development/      4 development cases (public)
+cases/final/public/     8 final specifications, seeds only
+cases/final/protected/  SEALED answers; Week 9 scoring harness only
+artifacts/              pilot, example and run outputs
+logs/prompt_runs/       every model call, with request_id and usage
+docs/, Notes/           write-ups and weekly notes
+supporting documents/   course handbook and project plan
 ```
